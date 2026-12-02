@@ -1,146 +1,56 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Historia PowerShell | J.K Serwis PC</title>
-    <link rel="icon" type="image/x-icon" href="https://github.com/jk-5/jk-5.github.io/raw/refs/heads/main/favicon.ico">
-    <style>
-        body {
-            font-family: 'Segoe UI', Roboto, sans-serif;
-            /* Idealna czerń OLED */
-            background: #000000;
-            color: #e0e0e0;
-            margin: 0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            overflow-x: hidden;
-        }
-
-        /* Element tła animowanego */
-        #fluid-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 0;
-        }
-
-        .card {
-            /* Efekt szklanej karty (Glassmorphism) */
-            background: rgba(30, 30, 35, 0.85);
-            backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
-            
-            padding: 2.5rem;
-            border-radius: 20px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.8);
-            max-width: 650px;
-            width: 90%;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            position: relative;
-            z-index: 1;
-            pointer-events: none;
-        }
-
-        h1 { 
-            color: #ffffff; 
-            font-size: 1.8rem;
-            margin-bottom: 20px;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-            padding-bottom: 10px;
-            text-align: center;
-        }
-
-        .content-text {
-            margin-bottom: 20px;
-            line-height: 1.6;
-            pointer-events: auto;
-        }
-
-        /* Ramka na komendy i ścieżki */
-        .cmd-box { 
-            background: rgba(0, 0, 0, 0.6); 
-            padding: 18px; 
-            border-radius: 12px; 
-            font-family: 'Consolas', 'Monaco', monospace; 
-            color: #ffca28; /* Ciepły żółty dla czytelności kodu */
-            border: 1px solid rgba(255, 202, 40, 0.2); 
-            margin: 15px 0;
-            font-size: 0.95rem;
-            white-space: pre-wrap;
-            word-break: break-all;
-            line-height: 1.5;
-            pointer-events: auto;
-            user-select: all; /* Ułatwia kopiowanie */
-            box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
-        }
-
-        strong {
-            color: #fff;
-        }
-
-        .highlight {
-            color: #0078d4;
-            font-weight: bold;
-        }
-
-        .tip {
-            font-size: 0.85rem;
-            color: #888;
-            margin-top: 15px;
-            display: block;
-            pointer-events: auto;
-        }
-
-        .btn-back { 
-            display: inline-block;
-            margin-top: 30px;
-            color: #888; 
-            text-decoration: none; 
-            font-size: 0.9rem;
-            transition: 0.3s;
-            pointer-events: auto;
-        }
-
-        .btn-back:hover { 
-            color: #0078d4; 
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Historia PowerShell | J.K Serwis PC</title>
+  <meta name="description" content="J.K Serwis PC: programy, systemy operacyjne, instrukcje i ciekawe strony.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#07080d">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="stylesheet" href="style.css">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
 
-    <!-- Animacja tła -->
-    <canvas id="fluid-canvas"></canvas>
+<canvas id="fluid-canvas" aria-hidden="true"></canvas>
 
-    <div class="card">
-        <h1>Czyszczenie historii PowerShell</h1>
-        
-        <div class="content-text">
-            <p>System Windows automatycznie zapisuje historię wszystkich poleceń wpisywanych w konsoli PowerShell w pliku tekstowym. Może to stanowić zagrożenie dla prywatności, jeśli logi zawierają hasła lub ścieżki do poufnych plików.</p>
-        </div>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="index.html"><img src="logo-mark.png" width="41" height="36" alt=""><span>J.K Serwis PC</span></a>
+    <nav class="nav" aria-label="Główna nawigacja"><a href="programy.html">Podstawowe</a><a href="opcjonalne.html">Opcjonalne</a><a href="systemy.html">Systemy</a><a href="instrukcje.html" aria-current="page">Instrukcje</a><a href="ciekawe-strony.html">Ciekawe strony</a></nav>
+    <button class="icon-btn theme-toggle" type="button" aria-label="Przełącz motyw jasny/ciemny" title="Przełącz motyw"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 000-17z" fill="currentColor"/></svg></button>
+  </div>
+</header>
 
-        <strong>Lokalizacja pliku historii:</strong>
-        <div class="cmd-box">%userprofile%\AppData\Roaming\Microsoft\Windows\PowerShell\PSReadLine\ConsoleHost_history.txt</div>
+<main class="wrap article-wrap">
+  <section class="page-head">
+    <a class="back" href="instrukcje.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m0 0l6-6m-6 6l6 6"/></svg>Powrót do bazy wiedzy</a>
+    <h1>Czyszczenie historii PowerShell</h1>
+  </section>
 
-        <strong>Komenda szybkiego czyszczenia:</strong>
-        <div class="content-text">
-            <p>Aby błyskawicznie wyczyścić całą historię bez ręcznego szukania pliku, uruchom PowerShell i wklej poniższe polecenie:</p>
-        </div>
-        <div class="cmd-box">Clear-Content (Get-PSReadLineOption).HistorySavePath</div>
+  <article class="panel article prose">
+    <p>System Windows automatycznie zapisuje historię wszystkich poleceń wpisywanych w konsoli PowerShell w pliku tekstowym. Może to stanowić zagrożenie dla prywatności, jeśli logi zawierają hasła lub ścieżki do poufnych plików.</p>
 
-        <span class="tip">
-            <strong>Wskazówka:</strong> Możesz również otworzyć folder ze ścieżki powyżej w Eksploratorze plików i po prostu usunąć plik <em>ConsoleHost_history.txt</em>.
-        </span>
+    <strong class="label">Lokalizacja pliku historii:</strong>
+    <div class="code"><code>%userprofile%\AppData\Roaming\Microsoft\Windows\PowerShell\PSReadLine\ConsoleHost_history.txt</code><button class="copy" type="button" aria-label="Kopiuj"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg><span>Kopiuj</span></button></div>
 
-        <a href="instrukcje.html" class="btn-back">← Powrót do bazy wiedzy</a>
+    <strong class="label">Komenda szybkiego czyszczenia:</strong>
+    <p>Aby błyskawicznie wyczyścić całą historię bez ręcznego szukania pliku, uruchom PowerShell i wklej poniższe polecenie:</p>
+    <div class="code"><code>Clear-Content (Get-PSReadLineOption).HistorySavePath</code><button class="copy" type="button" aria-label="Kopiuj"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg><span>Kopiuj</span></button></div>
+
+    <div class="callout">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+      <p><strong>Wskazówka:</strong> Możesz również otworzyć folder ze ścieżki powyżej w Eksploratorze plików i po prostu usunąć plik <em>ConsoleHost_history.txt</em>.</p>
     </div>
+  </article>
+</main>
 
-    <!-- Podpięcie skryptu animacji -->
-    <script src="fluid.js"></script>
+<footer class="footer">
+  <div class="wrap"><p>&copy; 2026 J.K Serwis PC</p></div>
+</footer>
 
+<script src="app.js" defer></script>
+<script src="fluid.js" defer></script>
 </body>
 </html>

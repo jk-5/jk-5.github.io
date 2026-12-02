@@ -1,169 +1,62 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Baza Wiedzy | J.K Serwis PC</title>
-    <link rel="icon" type="image/x-icon" href="https://github.com/jk-5/jk-5.github.io/raw/refs/heads/main/favicon.ico">
-    <style>
-        body {
-            font-family: 'Segoe UI', Roboto, sans-serif;
-            /* Zmiana: Idealna czerń pod OLED */
-            background: #000000;
-            color: #e0e0e0;
-            margin: 0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            overflow-x: hidden;
-        }
-
-        /* Element płótna dla fluid.js */
-        #fluid-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 0;
-        }
-
-        .container {
-            width: 90%;
-            max-width: 900px;
-            padding: 40px 20px;
-            text-align: center;
-            position: relative;
-            z-index: 1;
-        }
-
-        h1 {
-            font-size: 2.5rem;
-            color: #fff;
-            margin-bottom: 10px;
-            text-shadow: 0 0 15px rgba(0, 120, 212, 0.3);
-        }
-
-        .subtitle {
-            color: #0078d4;
-            font-weight: bold;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            display: block;
-            margin-bottom: 40px;
-        }
-
-        .instruction-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-            margin-top: 20px;
-        }
-
-        .instruction-card {
-            /* Zmiana: Efekt szklanej karty */
-            background: rgba(30, 30, 35, 0.85);
-            backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
-            
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 20px;
-            padding: 25px;
-            text-decoration: none;
-            color: #e0e0e0;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .instruction-card:hover {
-            transform: translateY(-10px);
-            background: rgba(255, 255, 255, 0.08);
-            border-color: #0078d4;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
-        }
-
-        .icon {
-            font-size: 2.5rem;
-            margin-bottom: 15px;
-            filter: drop-shadow(0 0 10px rgba(0,0,0,0.5));
-        }
-
-        .instruction-card h3 {
-            margin: 10px 0;
-            color: #fff;
-            font-size: 1.2rem;
-        }
-
-        .instruction-card p {
-            font-size: 0.9rem;
-            color: #aaa;
-            line-height: 1.4;
-        }
-
-        .btn-home {
-            margin-top: 50px;
-            display: inline-block;
-            color: #888;
-            text-decoration: none;
-            font-size: 0.9rem;
-            border-bottom: 1px solid transparent;
-            transition: 0.3s;
-        }
-
-        .btn-home:hover {
-            color: #0078d4;
-            border-color: #0078d4;
-        }
-
-        @media (max-width: 600px) {
-            h1 { font-size: 1.8rem; }
-            .container { padding: 20px 10px; }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Baza Wiedzy | J.K Serwis PC</title>
+  <meta name="description" content="J.K Serwis PC: programy, systemy operacyjne, instrukcje i ciekawe strony.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#07080d">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="stylesheet" href="style.css">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
 
-    <!-- Animacja w tle -->
-    <canvas id="fluid-canvas"></canvas>
+<canvas id="fluid-canvas" aria-hidden="true"></canvas>
 
-    <div class="container">
-        <h1>Baza Wiedzy</h1>
-        <span class="subtitle">Instrukcje i procedury serwisowe</span>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="index.html"><img src="logo-mark.png" width="41" height="36" alt=""><span>J.K Serwis PC</span></a>
+    <nav class="nav" aria-label="Główna nawigacja"><a href="programy.html">Podstawowe</a><a href="opcjonalne.html">Opcjonalne</a><a href="systemy.html">Systemy</a><a href="instrukcje.html" aria-current="page">Instrukcje</a><a href="ciekawe-strony.html">Ciekawe strony</a></nav>
+    <button class="icon-btn theme-toggle" type="button" aria-label="Przełącz motyw jasny/ciemny" title="Przełącz motyw"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 000-17z" fill="currentColor"/></svg></button>
+  </div>
+</header>
 
-        <div class="instruction-grid">
-            
-            <!-- Edycja HOSTS -->
-            <a href="instrukcja-hosts.html" class="instruction-card">
-                <div class="icon">📝</div>
-                <h3>Plik HOSTS</h3>
-                <p>Jak bezpiecznie edytować plik hosts w Windows i zarządzać domenami.</p>
-            </a>
+<main class="wrap">
+  <section class="page-head">
+    <a class="back" href="index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m0 0l6-6m-6 6l6 6"/></svg>Powrót do strony głównej</a>
+    <h1>Baza Wiedzy</h1>
+    <p class="page-sub">Instrukcje i procedury serwisowe</p>
+  </section>
 
-            <!-- PowerShell History -->
-            <a href="instrukcja-ps-history.html" class="instruction-card">
-                <div class="icon">🧹</div>
-                <h3>Historia PowerShell</h3>
-                <p>Procedura czyszczenia historii wpisanych poleceń dla większej prywatności.</p>
-            </a>
+  <div class="tiles tiles--auto">
+    <a class="tile" href="instrukcja-hosts.html" style="--tint:var(--c-blue)">
+      <span class="tile-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8l-5-5z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
+      <h2 class="tile-title">Plik HOSTS</h2>
+      <p class="tile-desc">Jak bezpiecznie edytować plik hosts w Windows i zarządzać domenami.</p>
+      <span class="tile-arrow" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></span>
+    </a>
+    <a class="tile" href="instrukcja-ps-history.html" style="--tint:var(--c-gold)">
+      <span class="tile-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="M7 10l3 2.5L7 15M12.5 15H17"/></svg></span>
+      <h2 class="tile-title">Historia PowerShell</h2>
+      <p class="tile-desc">Procedura czyszczenia historii wpisanych poleceń dla większej prywatności.</p>
+      <span class="tile-arrow" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></span>
+    </a>
+    <a class="tile" href="instrukcja-mrt.html" style="--tint:var(--c-green)">
+      <span class="tile-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
+      <h2 class="tile-title">Skaner MRT</h2>
+      <p class="tile-desc">Uruchamianie wbudowanego narzędzia Microsoft do usuwania wirusów.</p>
+      <span class="tile-arrow" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></span>
+    </a>
+  </div>
+</main>
 
-            <!-- Skaner MRT -->
-            <a href="instrukcja-mrt.html" class="instruction-card">
-                <div class="icon">🛡️</div>
-                <h3>Skaner MRT</h3>
-                <p>Uruchamianie wbudowanego narzędzia Microsoft do usuwania wirusów.</p>
-            </a>
+<footer class="footer">
+  <div class="wrap"><p>&copy; 2026 J.K Serwis PC</p></div>
+</footer>
 
-        </div>
-
-        <a href="index.html" class="btn-home">← Powrót do strony głównej</a>
-    </div>
-
-    <!-- Skrypt tła -->
-    <script src="fluid.js"></script>
-
+<script src="app.js" defer></script>
+<script src="fluid.js" defer></script>
 </body>
 </html>

@@ -1,169 +1,74 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Konfiguracja AdGuard DNS | J.K Serwis PC</title>
-    <link rel="icon" type="image/x-icon" href="https://github.com/jk-5/jk-5.github.io/raw/refs/heads/main/favicon.ico">
-    <style>
-        body {
-            font-family: 'Segoe UI', Roboto, sans-serif;
-            /* Idealna czerń OLED */
-            background: #000000;
-            color: #e0e0e0;
-            margin: 0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            overflow-x: hidden;
-            padding: 40px 0;
-        }
-
-        /* Element tła animowanego */
-        #fluid-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 0;
-        }
-
-        .container {
-            /* Efekt szklanej karty (Glassmorphism) */
-            background: rgba(30, 30, 35, 0.85);
-            backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
-            
-            padding: 2.5rem;
-            border-radius: 20px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.8);
-            max-width: 700px;
-            width: 90%;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            position: relative;
-            z-index: 1;
-            pointer-events: none;
-        }
-
-        h1 { color: #ffffff; text-align: center; margin-bottom: 5px; pointer-events: auto; }
-        .subtitle { display: block; text-align: center; color: #6f42c1; font-weight: bold; margin-bottom: 30px; pointer-events: auto; }
-
-        .dns-card {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 15px;
-            padding: 20px;
-            margin-bottom: 20px;
-            pointer-events: auto;
-            transition: transform 0.3s ease;
-        }
-
-        .dns-card:hover {
-            transform: scale(1.01);
-            background: rgba(255, 255, 255, 0.05);
-            border-color: rgba(111, 66, 193, 0.4);
-        }
-
-        .dns-card h3 { margin-top: 0; color: #fff; border-bottom: 1px solid rgba(111, 66, 193, 0.3); padding-bottom: 10px; }
-        
-        .section-title { font-size: 0.8rem; text-transform: uppercase; color: #888; letter-spacing: 1px; display: block; margin: 10px 0 5px; }
-        
-        .address-box {
-            background: rgba(0, 0, 0, 0.4);
-            padding: 10px 14px;
-            border-radius: 8px;
-            font-family: 'Consolas', monospace;
-            font-size: 0.95rem;
-            color: #00d4ff;
-            display: block;
-            margin-bottom: 8px;
-            border: 1px solid rgba(255,255,255,0.05);
-            user-select: all;
-        }
-
-        .desc { font-size: 0.85rem; color: #b0b0b0; line-height: 1.5; margin-top: 10px; }
-
-        .btn-back {
-            display: block;
-            text-align: center;
-            margin-top: 30px;
-            color: #888;
-            text-decoration: none;
-            transition: 0.3s;
-            pointer-events: auto;
-        }
-        .btn-back:hover { color: #6f42c1; }
-
-        .tag { background: #6f42c1; color: white; padding: 2px 8px; border-radius: 4px; font-size: 0.7rem; vertical-align: middle; margin-left: 10px; text-transform: uppercase; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Konfiguracja AdGuard DNS | J.K Serwis PC</title>
+  <meta name="description" content="J.K Serwis PC: programy, systemy operacyjne, instrukcje i ciekawe strony.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#07080d">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="stylesheet" href="style.css">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
 
-    <!-- Animacja tła -->
-    <canvas id="fluid-canvas"></canvas>
+<canvas id="fluid-canvas" aria-hidden="true"></canvas>
 
-    <div class="container">
-        <h1>AdGuard DNS</h1>
-        <span class="subtitle">Prywatność i blokowanie reklam</span>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="index.html"><img src="logo-mark.png" width="41" height="36" alt=""><span>J.K Serwis PC</span></a>
+    <nav class="nav" aria-label="Główna nawigacja"><a href="programy.html">Podstawowe</a><a href="opcjonalne.html">Opcjonalne</a><a href="systemy.html">Systemy</a><a href="instrukcje.html">Instrukcje</a><a href="ciekawe-strony.html" aria-current="page">Ciekawe strony</a></nav>
+    <button class="icon-btn theme-toggle" type="button" aria-label="Przełącz motyw jasny/ciemny" title="Przełącz motyw"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 000-17z" fill="currentColor"/></svg></button>
+  </div>
+</header>
 
-        <!-- Serwery Domyślne -->
-        <div class="dns-card">
-            <h3>Serwery domyślne <span class="tag">Polecane</span></h3>
-            <p class="desc">Najlepszy wybór dla większości użytkowników. Blokuje reklamy, liczniki i moduły śledzące w całym systemie.</p>
-            
-            <span class="section-title">IPv4</span>
-            <span class="address-box">94.140.14.14</span>
-            <span class="address-box">94.140.15.15</span>
+<main class="wrap">
+  <section class="page-head">
+    <a class="back" href="ciekawe-strony.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m0 0l6-6m-6 6l6 6"/></svg>Powrót do ciekawych stron</a>
+    <h1>AdGuard DNS</h1>
+    <p class="page-sub">Prywatność i blokowanie reklam</p>
+  </section>
 
-            <span class="section-title">IPv6</span>
-            <span class="address-box">2a10:50c0::ad1:ff</span>
-            <span class="address-box">2a10:50c0::ad2:ff</span>
+  <div class="stack" style="padding-bottom:3rem">
+    <section class="panel">
+      <h2 class="dns-title">Serwery domyślne <span class="tag">Polecane</span></h2>
+      <p class="dns-desc">Najlepszy wybór dla większości użytkowników. Blokuje reklamy, liczniki i moduły śledzące w całym systemie.</p>
+      <span class="section-title">IPv4</span>
+      <div class="addr-grid"><div class="code code--sm"><code>94.140.14.14</code><button class="copy" type="button" aria-label="Kopiuj"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg><span>Kopiuj</span></button></div><div class="code code--sm"><code>94.140.15.15</code><button class="copy" type="button" aria-label="Kopiuj"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg><span>Kopiuj</span></button></div></div>
+      <span class="section-title">IPv6</span>
+      <div class="addr-grid"><div class="code code--sm"><code>2a10:50c0::ad1:ff</code><button class="copy" type="button" aria-label="Kopiuj"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg><span>Kopiuj</span></button></div><div class="code code--sm"><code>2a10:50c0::ad2:ff</code><button class="copy" type="button" aria-label="Kopiuj"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg><span>Kopiuj</span></button></div></div>
+      <span class="section-title">Prywatny DNS (Android/Host)</span>
+      <div class="addr-grid"><div class="code code--sm"><code>dns.adguard.com</code><button class="copy" type="button" aria-label="Kopiuj"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg><span>Kopiuj</span></button></div></div>
+    </section>
+    <section class="panel">
+      <h2 class="dns-title">Ochrona rodziny </h2>
+      <p class="dns-desc">Blokuje reklamy oraz treści dla dorosłych. Wymusza tryb &quot;SafeSearch&quot; w wyszukiwarkach.</p>
+      <span class="section-title">IPv4</span>
+      <div class="addr-grid"><div class="code code--sm"><code>94.140.14.15</code><button class="copy" type="button" aria-label="Kopiuj"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg><span>Kopiuj</span></button></div><div class="code code--sm"><code>94.140.15.16</code><button class="copy" type="button" aria-label="Kopiuj"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg><span>Kopiuj</span></button></div></div>
+      <span class="section-title">IPv6</span>
+      <div class="addr-grid"><div class="code code--sm"><code>2a10:50c0::bad1:ff</code><button class="copy" type="button" aria-label="Kopiuj"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg><span>Kopiuj</span></button></div><div class="code code--sm"><code>2a10:50c0::bad2:ff</code><button class="copy" type="button" aria-label="Kopiuj"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg><span>Kopiuj</span></button></div></div>
+      <span class="section-title">Prywatny DNS (Android/Host)</span>
+      <div class="addr-grid"><div class="code code--sm"><code>dns-family.adguard.com</code><button class="copy" type="button" aria-label="Kopiuj"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg><span>Kopiuj</span></button></div></div>
+    </section>
+    <section class="panel">
+      <h2 class="dns-title">Bez filtrowania </h2>
+      <p class="dns-desc">Zapewnia szybkie rozwiązywanie nazw dzięki infrastrukturze AdGuard, ale nie blokuje żadnych treści.</p>
+      <span class="section-title">IPv4</span>
+      <div class="addr-grid"><div class="code code--sm"><code>94.140.14.140</code><button class="copy" type="button" aria-label="Kopiuj"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg><span>Kopiuj</span></button></div><div class="code code--sm"><code>94.140.14.141</code><button class="copy" type="button" aria-label="Kopiuj"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg><span>Kopiuj</span></button></div></div>
+      <span class="section-title">IPv6</span>
+      <div class="addr-grid"><div class="code code--sm"><code>2a10:50c0::1:ff</code><button class="copy" type="button" aria-label="Kopiuj"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg><span>Kopiuj</span></button></div><div class="code code--sm"><code>2a10:50c0::2:ff</code><button class="copy" type="button" aria-label="Kopiuj"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg><span>Kopiuj</span></button></div></div>
+      <span class="section-title">Prywatny DNS (Android/Host)</span>
+      <div class="addr-grid"><div class="code code--sm"><code>dns-unfiltered.adguard.com</code><button class="copy" type="button" aria-label="Kopiuj"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg><span>Kopiuj</span></button></div></div>
+    </section>
+  </div>
+</main>
 
-            <span class="section-title">Prywatny DNS (Android/Host)</span>
-            <span class="address-box">dns.adguard.com</span>
-        </div>
+<footer class="footer">
+  <div class="wrap"><p>&copy; 2026 J.K Serwis PC</p></div>
+</footer>
 
-        <!-- Serwery Ochrony Rodziny -->
-        <div class="dns-card">
-            <h3>Ochrona rodziny</h3>
-            <p class="desc">Blokuje reklamy oraz treści dla dorosłych. Wymusza tryb "SafeSearch" w wyszukiwarkach.</p>
-            
-            <span class="section-title">IPv4</span>
-            <span class="address-box">94.140.14.15</span>
-            <span class="address-box">94.140.15.16</span>
-
-            <span class="section-title">IPv6</span>
-            <span class="address-box">2a10:50c0::bad1:ff</span>
-            <span class="address-box">2a10:50c0::bad2:ff</span>
-
-            <span class="section-title">Prywatny DNS (Android/Host)</span>
-            <span class="address-box">dns-family.adguard.com</span>
-        </div>
-
-        <!-- Serwery Bez Filtrowania -->
-        <div class="dns-card">
-            <h3>Bez filtrowania</h3>
-            <p class="desc">Zapewnia szybkie rozwiązywanie nazw dzięki infrastrukturze AdGuard, ale nie blokuje żadnych treści.</p>
-            
-            <span class="section-title">IPv4</span>
-            <span class="address-box">94.140.14.140</span>
-            <span class="address-box">94.140.14.141</span>
-
-            <span class="section-title">IPv6</span>
-            <span class="address-box">2a10:50c0::1:ff</span>
-            <span class="address-box">2a10:50c0::2:ff</span>
-
-            <span class="section-title">Prywatny DNS (Android/Host)</span>
-            <span class="address-box">dns-unfiltered.adguard.com</span>
-        </div>
-
-        <a href="ciekawe.html" class="btn-back">← Powrót do menu</a>
-    </div>
-
-    <!-- Skrypt animacji -->
-    <script src="fluid.js"></script>
-
+<script src="app.js" defer></script>
+<script src="fluid.js" defer></script>
 </body>
 </html>

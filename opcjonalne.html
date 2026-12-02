@@ -1,197 +1,274 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Programy Opcjonalne | J.K Serwis PC</title>
-    <link rel="icon" type="image/x-icon" href="https://github.com/jk-5/jk-5.github.io/raw/refs/heads/main/favicon.ico">
-    <style>
-        body {
-            font-family: 'Segoe UI', Roboto, sans-serif;
-            /* Zmiana: Idealna czerń pod OLED */
-            background: #000000;
-            color: #e0e0e0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-            padding: 40px 0;
-            overflow: hidden; /* Animacja tła nie może mieć scrolla */
-        }
-
-        /* Styl dla płótna animacji */
-        #fluid-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 0;
-        }
-
-        .container {
-            /* Zmiana: Efekt szklanego kontenera */
-            background: rgba(30, 30, 35, 0.85);
-            backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
-            
-            padding: 2.5rem;
-            border-radius: 20px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.8);
-            max-width: 700px;
-            width: 90%;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            
-            position: relative;
-            z-index: 1;
-            pointer-events: none; /* Pozwala malować pod menu */
-        }
-
-        .logo {
-            max-width: 280px;
-            width: 100%;
-            height: auto;
-            margin: 0 auto 25px auto;
-            display: block;
-            filter: drop-shadow(0 0 15px rgba(0,0,0,0.7));
-        }
-
-        h1 { 
-            color: #ffffff; 
-            font-size: 1.6rem; 
-            margin-bottom: 25px; 
-            text-align: center;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-            padding-bottom: 15px;
-        }
-
-        .download-list {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            max-height: 60vh; /* Ograniczenie wysokości dla scrolla */
-            overflow-y: auto;
-            padding-right: 10px;
-            pointer-events: auto; /* Przywrócenie interakcji dla listy */
-        }
-
-        /* Stylizacja scrollbara pasująca do OLED */
-        .download-list::-webkit-scrollbar { width: 6px; }
-        .download-list::-webkit-scrollbar-track { background: rgba(255,255,255,0.02); }
-        .download-list::-webkit-scrollbar-thumb { background: #0078d4; border-radius: 10px; }
-
-        .item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: rgba(255, 255, 255, 0.04);
-            padding: 12px 18px;
-            border-radius: 10px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            transition: 0.2s;
-            text-align: left;
-        }
-
-        .item:hover {
-            background: rgba(255, 255, 255, 0.08);
-            transform: translateX(5px);
-        }
-
-        .item-text { flex: 1; padding-right: 15px; }
-        .item-name { display: block; font-weight: bold; color: #ffffff; font-size: 1rem; margin-bottom: 2px; }
-        .item-desc { display: block; font-size: 0.8rem; color: #b0b0b0; line-height: 1.3; }
-
-        .btn-download {
-            background: #0078d4;
-            color: white;
-            text-decoration: none;
-            padding: 6px 14px;
-            border-radius: 6px;
-            font-size: 0.8rem;
-            font-weight: 500;
-            white-space: nowrap;
-            transition: 0.2s;
-        }
-
-        .btn-download:hover { 
-            background: #0086f0; 
-            box-shadow: 0 0 10px rgba(0, 120, 212, 0.3);
-        }
-
-        .btn-back {
-            display: inline-block;
-            margin-top: 30px;
-            color: #888;
-            text-decoration: none;
-            font-size: 0.9rem;
-            transition: 0.3s;
-            pointer-events: auto;
-        }
-
-        .btn-back:hover { color: #0078d4; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Programy Opcjonalne | J.K Serwis PC</title>
+  <meta name="description" content="J.K Serwis PC: programy, systemy operacyjne, instrukcje i ciekawe strony.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#07080d">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="stylesheet" href="style.css">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
 
-    <!-- Element tła -->
-    <canvas id="fluid-canvas"></canvas>
+<canvas id="fluid-canvas" aria-hidden="true"></canvas>
 
-    <div class="container">
-        <img src="logo.png" alt="J.K Serwis PC Logo" class="logo">
-        <h1>Programy Opcjonalne</h1>
-        
-        <div class="download-list">
-            <div class="item"><div class="item-text"><span class="item-name">AIDA64 Extreme</span><span class="item-desc">Diagnostyka i testy stabilności podzespołów.</span></div><a href="https://www.aida64.com/downloads" target="_blank" class="btn-download">Pobierz</a></div>
-            <div class="item"><div class="item-text"><span class="item-name">Audacity</span><span class="item-desc">Darmowy edytor plików dźwiękowych.</span></div><a href="https://www.audacityteam.org/download/" target="_blank" class="btn-download">Pobierz</a></div>
-            <div class="item"><div class="item-text"><span class="item-name">Brave Browser</span><span class="item-desc">Przeglądarka dbająca o prywatność i blokująca reklamy.</span></div><a href="https://brave.com/download/" target="_blank" class="btn-download">Pobierz</a></div>
-            <div class="item"><div class="item-text"><span class="item-name">Caprine</span><span class="item-desc">Desktopowy klient dla komunikatora Messenger.</span></div><a href="https://github.com/sindresorhus/caprine/releases" target="_blank" class="btn-download">Pobierz</a></div>
-            <div class="item"><div class="item-text"><span class="item-name">Daemon Tools Pro</span><span class="item-desc">Emulacja napędów i obrazów płyt.</span></div><a href="https://www.daemon-tools.cc/pol/products/dtproadv" target="_blank" class="btn-download">Pobierz</a></div>
-            <div class="item"><div class="item-text"><span class="item-name">EA App</span><span class="item-desc">Platforma do gier wydawnictwa Electronic Arts.</span></div><a href="https://www.ea.com/pl-pl/ea-app" target="_blank" class="btn-download">Pobierz</a></div>
-            <div class="item"><div class="item-text"><span class="item-name">Epic Games Store</span><span class="item-desc">Sklep i launcher gier od Epic Games.</span></div><a href="https://store.epicgames.com/pl/download" target="_blank" class="btn-download">Pobierz</a></div>
-            <div class="item"><div class="item-text"><span class="item-name">GIMP</span><span class="item-desc">Darmowy program do zaawansowanej obróbki grafiki.</span></div><a href="https://www.gimp.org/downloads/" target="_blank" class="btn-download">Pobierz</a></div>
-            <div class="item"><div class="item-text"><span class="item-name">GOG Galaxy</span><span class="item-desc">Launcher integrujący biblioteki gier z różnych platform.</span></div><a href="https://www.gog.com/galaxy" target="_blank" class="btn-download">Pobierz</a></div>
-            <div class="item"><div class="item-text"><span class="item-name">HWMonitor</span><span class="item-desc">Monitorowanie temperatur i napięć podzespołów.</span></div><a href="https://www.cpuid.com/softwares/hwmonitor.html" target="_blank" class="btn-download">Pobierz</a></div>
-            <div class="item"><div class="item-text"><span class="item-name">InfraRecorder</span><span class="item-desc">Lekki program do nagrywania płyt CD/DVD.</span></div><a href="http://infrarecorder.org/?page_id=5" target="_blank" class="btn-download">Pobierz</a></div>
-            <div class="item"><div class="item-text"><span class="item-name">Install Creator Pro</span><span class="item-desc">Narzędzie do tworzenia instalatorów programów.</span></div><a href="https://www.clickteam.com/install-creator-2" target="_blank" class="btn-download">Pobierz</a></div>
-            <div class="item"><div class="item-text"><span class="item-name">Internet Download Manager</span><span class="item-desc">Przyspieszanie pobierania plików z sieci.</span></div><a href="https://www.internetdownloadmanager.com/download.html" target="_blank" class="btn-download">Pobierz</a></div>
-            <div class="item"><div class="item-text"><span class="item-name">IObit Uninstaller</span><span class="item-desc">Skuteczne usuwanie niechcianych programów.</span></div><a href="https://www.iobit.com/en/advanceduninstaller.php" target="_blank" class="btn-download">Pobierz</a></div>
-            <div class="item"><div class="item-text"><span class="item-name">IObit Unlocker</span><span class="item-desc">Odblokowywanie plików używanych przez inne procesy.</span></div><a href="https://www.iobit.com/en/iobit-unlocker.php" target="_blank" class="btn-download">Pobierz</a></div>
-            <div class="item"><div class="item-text"><span class="item-name">JDownloader 2</span><span class="item-desc">Menedżer pobierania z serwisów hostingowych.</span></div><a href="https://jdownloader.org/download/index" target="_blank" class="btn-download">Pobierz</a></div>
-            <div class="item"><div class="item-text"><span class="item-name">LocalSend</span><span class="item-desc">Przesyłanie plików w sieci lokalnej (Open Source).</span></div><a href="https://localsend.org/" target="_blank" class="btn-download">Pobierz</a></div>
-            <div class="item"><div class="item-text"><span class="item-name">Macro Recorder</span><span class="item-desc">Nagrywanie i odtwarzanie automatyzacji myszy i klawiatury.</span></div><a href="https://www.macrorecorder.com/download/" target="_blank" class="btn-download">Pobierz</a></div>
-            <div class="item"><div class="item-text"><span class="item-name">Mipony</span><span class="item-desc">Menedżer pobierania zoptymalizowany pod hostingi.</span></div><a href="https://www.mipony.net/en/download/" target="_blank" class="btn-download">Pobierz</a></div>
-            <div class="item"><div class="item-text"><span class="item-name">MSI Afterburner</span><span class="item-desc">Podkręcanie i monitorowanie kart graficznych.</span></div><a href="https://www.msi.com/Landing/afterburner/graphics-cards" target="_blank" class="btn-download">Pobierz</a></div>
-            <div class="item"><div class="item-text"><span class="item-name">MyPhoneExplorer</span><span class="item-desc">Zarządzanie telefonem z poziomu komputera.</span></div><a href="https://www.fjsoft.at/en/downloads.php" target="_blank" class="btn-download">Pobierz</a></div>
-            <div class="item"><div class="item-text"><span class="item-name">Notepad++</span><span class="item-desc">Zaawansowany edytor tekstu i kodu.</span></div><a href="https://notepad-plus-plus.org/downloads/" target="_blank" class="btn-download">Pobierz</a></div>
-            <div class="item"><div class="item-text"><span class="item-name">OBS Studio</span><span class="item-desc">Nagrywanie ekranu i streaming wideo.</span></div><a href="https://obsproject.com/download" target="_blank" class="btn-download">Pobierz</a></div>
-            <div class="item"><div class="item-text"><span class="item-name">Playnite</span><span class="item-desc">Uniwersalny menedżer biblioteki gier.</span></div><a href="https://playnite.link/" target="_blank" class="btn-download">Pobierz</a></div>
-            <div class="item"><div class="item-text"><span class="item-name">PowerToys</span><span class="item-desc">Zestaw narzędzi od Microsoftu dla zaawansowanych.</span></div><a href="https://apps.microsoft.com/store/detail/microsoft-powertoys/XP89DCGQ3K6VLD" target="_blank" class="btn-download">Pobierz</a></div>
-            <div class="item"><div class="item-text"><span class="item-name">PuTTY</span><span class="item-desc">Klient SSH i Telnet do połączeń zdalnych.</span></div><a href="https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html" target="_blank" class="btn-download">Pobierz</a></div>
-            <div class="item"><div class="item-text"><span class="item-name">qBittorrent</span><span class="item-desc">Lekki i darmowy klient sieci BitTorrent.</span></div><a href="https://www.qbittorrent.org/download" target="_blank" class="btn-download">Pobierz</a></div>
-            <div class="item"><div class="item-text"><span class="item-name">REAPER</span><span class="item-desc">Profesjonalna stacja robocza audio (DAW).</span></div><a href="https://www.reaper.fm/download.php" target="_blank" class="btn-download">Pobierz</a></div>
-            <div class="item"><div class="item-text"><span class="item-name">Rufus</span><span class="item-desc">Tworzenie bootowalnych nośników USB.</span></div><a href="https://rufus.ie/" target="_blank" class="btn-download">Pobierz</a></div>
-            <div class="item"><div class="item-text"><span class="item-name">Spotify</span><span class="item-desc">Odtwarzacz muzyki i podcastów w chmurze.</span></div><a href="https://www.spotify.com/download/" target="_blank" class="btn-download">Pobierz</a></div>
-            <div class="item"><div class="item-text"><span class="item-name">Steam</span><span class="item-desc">Największa platforma cyfrowej dystrybucji gier.</span></div><a href="https://store.steampowered.com/about/" target="_blank" class="btn-download">Pobierz</a></div>
-            <div class="item"><div class="item-text"><span class="item-name">TeamSpeak</span><span class="item-desc">Komunikator głosowy dla graczy.</span></div><a href="https://www.teamspeak.com/en/downloads/" target="_blank" class="btn-download">Pobierz</a></div>
-            <div class="item"><div class="item-text"><span class="item-name">TeamViewer</span><span class="item-desc">Zdalne sterowanie i pomoc techniczna online.</span></div><a href="https://www.teamviewer.com/pl/download/windows/" target="_blank" class="btn-download">Pobierz</a></div>
-            <div class="item"><div class="item-text"><span class="item-name">Thunderbird</span><span class="item-desc">Darmowy i bezpieczny klient poczty e-mail.</span></div><a href="https://www.thunderbird.net/pl/" target="_blank" class="btn-download">Pobierz</a></div>
-            <div class="item"><div class="item-text"><span class="item-name">TightVNC</span><span class="item-desc">Bezpłatne oprogramowanie do zdalnego pulpitu.</span></div><a href="https://www.tightvnc.com/download.php" target="_blank" class="btn-download">Pobierz</a></div>
-            <div class="item"><div class="item-text"><span class="item-name">Total Commander</span><span class="item-desc">Zaawansowany menedżer plików dla Windows.</span></div><a href="https://www.ghisler.com/download.htm" target="_blank" class="btn-download">Pobierz</a></div>
-            <div class="item"><div class="item-text"><span class="item-name">TrafficMonitor</span><span class="item-desc">Monitorowanie prędkości sieci na pasku zadań.</span></div><a href="https://github.com/zhongyang219/TrafficMonitor/releases" target="_blank" class="btn-download">Pobierz</a></div>
-            <div class="item"><div class="item-text"><span class="item-name">Ubisoft Connect</span><span class="item-desc">Platforma do gier wydawnictwa Ubisoft.</span></div><a href="https://ubisoftconnect.com/" target="_blank" class="btn-download">Pobierz</a></div>
-            <div class="item"><div class="item-text"><span class="item-name">VEGAS Pro</span><span class="item-desc">Zaawansowany system montażu wideo.</span></div><a href="https://www.instalki.pl/download/programy/windows/multimedia/obrobka-video/vegas-pro/" target="_blank" class="btn-download">Pobierz</a></div>
-            <div class="item"><div class="item-text"><span class="item-name">Ventoy</span><span class="item-desc">Tworzenie multibootowalnych nośników USB.</span></div><a href="https://www.ventoy.net/en/download.html" target="_blank" class="btn-download">Pobierz</a></div>
-            <div class="item"><div class="item-text"><span class="item-name">VLC Media Player</span><span class="item-desc">Uniwersalny odtwarzacz plików multimedialnych.</span></div><a href="https://www.videolan.org/vlc/" target="_blank" class="btn-download">Pobierz</a></div>
-            <div class="item"><div class="item-text"><span class="item-name">Volume2</span><span class="item-desc">Zaawansowany zamiennik systemowej regulacji głośności.</span></div><a href="https://github.com/irzyxa/Volume2" target="_blank" class="btn-download">Pobierz</a></div>
-            <div class="item"><div class="item-text"><span class="item-name">Winaero Tweaker</span><span class="item-desc">Narzędzie do personalizacji ukrytych ustawień Windows.</span></div><a href="https://winaerotweaker.com/" target="_blank" class="btn-download">Pobierz</a></div>
-        </div>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="index.html"><img src="logo-mark.png" width="41" height="36" alt=""><span>J.K Serwis PC</span></a>
+    <nav class="nav" aria-label="Główna nawigacja"><a href="programy.html">Podstawowe</a><a href="opcjonalne.html" aria-current="page">Opcjonalne</a><a href="systemy.html">Systemy</a><a href="instrukcje.html">Instrukcje</a><a href="ciekawe-strony.html">Ciekawe strony</a></nav>
+    <button class="icon-btn theme-toggle" type="button" aria-label="Przełącz motyw jasny/ciemny" title="Przełącz motyw"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 000-17z" fill="currentColor"/></svg></button>
+  </div>
+</header>
 
-        <a href="index.html" class="btn-back">← Powrót do menu głównego</a>
-    </div>
+<main class="wrap">
+  <section class="page-head">
+    <a class="back" href="index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m0 0l6-6m-6 6l6 6"/></svg>Powrót do menu głównego</a>
+    <h1>Programy opcjonalne</h1>
+  </section>
 
-    <!-- Podpięcie skryptu tła -->
-    <script src="fluid.js"></script>
+  <div class="toolbar">
+    <label class="search">
+      <span class="sr-only">Szukaj programu</span>
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg>
+      <input type="search" placeholder="Szukaj programu…" autocomplete="off" data-filter>
+      <kbd class="hint" aria-hidden="true">/</kbd>
+    </label>
+    <span class="count" data-count aria-live="polite">Programów: 44</span>
+  </div>
 
+  <div class="grid">
+    <article class="item" style="--tint:var(--c-blue)">
+      <span class="avatar avatar--icon" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=www.aida64.com&amp;sz=64" width="32" height="32" alt="" loading="lazy" data-l="A" onerror="var p=this.parentNode;p.className='avatar';p.textContent=this.dataset.l"></span>
+      <div class="item-text"><h2 class="item-name">AIDA64 Extreme</h2><p class="item-desc">Diagnostyka i testy stabilności podzespołów.</p></div>
+      <a class="btn" href="https://www.aida64.com/downloads" target="_blank" rel="noopener noreferrer" aria-label="Pobierz: AIDA64 Extreme">Pobierz<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></svg></a>
+    </article>
+    <article class="item" style="--tint:var(--c-orange)">
+      <span class="avatar avatar--icon" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=www.audacityteam.org&amp;sz=64" width="32" height="32" alt="" loading="lazy" data-l="A" onerror="var p=this.parentNode;p.className='avatar';p.textContent=this.dataset.l"></span>
+      <div class="item-text"><h2 class="item-name">Audacity</h2><p class="item-desc">Darmowy edytor plików dźwiękowych.</p></div>
+      <a class="btn" href="https://www.audacityteam.org/download/" target="_blank" rel="noopener noreferrer" aria-label="Pobierz: Audacity">Pobierz<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></svg></a>
+    </article>
+    <article class="item" style="--tint:var(--c-gold)">
+      <span class="avatar avatar--icon" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=brave.com&amp;sz=64" width="32" height="32" alt="" loading="lazy" data-l="B" onerror="var p=this.parentNode;p.className='avatar';p.textContent=this.dataset.l"></span>
+      <div class="item-text"><h2 class="item-name">Brave Browser</h2><p class="item-desc">Przeglądarka dbająca o prywatność i blokująca reklamy.</p></div>
+      <a class="btn" href="https://brave.com/download/" target="_blank" rel="noopener noreferrer" aria-label="Pobierz: Brave Browser">Pobierz<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></svg></a>
+    </article>
+    <article class="item" style="--tint:var(--c-violet)">
+      <span class="avatar avatar--icon" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=github.com&amp;sz=64" width="32" height="32" alt="" loading="lazy" data-l="C" onerror="var p=this.parentNode;p.className='avatar';p.textContent=this.dataset.l"></span>
+      <div class="item-text"><h2 class="item-name">Caprine</h2><p class="item-desc">Desktopowy klient dla komunikatora Messenger.</p></div>
+      <a class="btn" href="https://github.com/sindresorhus/caprine/releases" target="_blank" rel="noopener noreferrer" aria-label="Pobierz: Caprine">Pobierz<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></svg></a>
+    </article>
+    <article class="item" style="--tint:var(--c-violet)">
+      <span class="avatar avatar--icon" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=www.daemon-tools.cc&amp;sz=64" width="32" height="32" alt="" loading="lazy" data-l="D" onerror="var p=this.parentNode;p.className='avatar';p.textContent=this.dataset.l"></span>
+      <div class="item-text"><h2 class="item-name">Daemon Tools Pro</h2><p class="item-desc">Emulacja napędów i obrazów płyt.</p></div>
+      <a class="btn" href="https://www.daemon-tools.cc/pol/products/dtproadv" target="_blank" rel="noopener noreferrer" aria-label="Pobierz: Daemon Tools Pro">Pobierz<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></svg></a>
+    </article>
+    <article class="item" style="--tint:var(--c-pink)">
+      <span class="avatar avatar--icon" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=www.ea.com&amp;sz=64" width="32" height="32" alt="" loading="lazy" data-l="E" onerror="var p=this.parentNode;p.className='avatar';p.textContent=this.dataset.l"></span>
+      <div class="item-text"><h2 class="item-name">EA App</h2><p class="item-desc">Platforma do gier wydawnictwa Electronic Arts.</p></div>
+      <a class="btn" href="https://www.ea.com/pl-pl/ea-app" target="_blank" rel="noopener noreferrer" aria-label="Pobierz: EA App">Pobierz<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></svg></a>
+    </article>
+    <article class="item" style="--tint:var(--c-violet)">
+      <span class="avatar avatar--icon" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=store.epicgames.com&amp;sz=64" width="32" height="32" alt="" loading="lazy" data-l="E" onerror="var p=this.parentNode;p.className='avatar';p.textContent=this.dataset.l"></span>
+      <div class="item-text"><h2 class="item-name">Epic Games Store</h2><p class="item-desc">Sklep i launcher gier od Epic Games.</p></div>
+      <a class="btn" href="https://store.epicgames.com/pl/download" target="_blank" rel="noopener noreferrer" aria-label="Pobierz: Epic Games Store">Pobierz<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></svg></a>
+    </article>
+    <article class="item" style="--tint:var(--c-gold)">
+      <span class="avatar avatar--icon" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=www.gimp.org&amp;sz=64" width="32" height="32" alt="" loading="lazy" data-l="G" onerror="var p=this.parentNode;p.className='avatar';p.textContent=this.dataset.l"></span>
+      <div class="item-text"><h2 class="item-name">GIMP</h2><p class="item-desc">Darmowy program do zaawansowanej obróbki grafiki.</p></div>
+      <a class="btn" href="https://www.gimp.org/downloads/" target="_blank" rel="noopener noreferrer" aria-label="Pobierz: GIMP">Pobierz<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></svg></a>
+    </article>
+    <article class="item" style="--tint:var(--c-red)">
+      <span class="avatar avatar--icon" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=www.gog.com&amp;sz=64" width="32" height="32" alt="" loading="lazy" data-l="G" onerror="var p=this.parentNode;p.className='avatar';p.textContent=this.dataset.l"></span>
+      <div class="item-text"><h2 class="item-name">GOG Galaxy</h2><p class="item-desc">Launcher integrujący biblioteki gier z różnych platform.</p></div>
+      <a class="btn" href="https://www.gog.com/galaxy" target="_blank" rel="noopener noreferrer" aria-label="Pobierz: GOG Galaxy">Pobierz<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></svg></a>
+    </article>
+    <article class="item" style="--tint:var(--c-green)">
+      <span class="avatar avatar--icon" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=www.cpuid.com&amp;sz=64" width="32" height="32" alt="" loading="lazy" data-l="H" onerror="var p=this.parentNode;p.className='avatar';p.textContent=this.dataset.l"></span>
+      <div class="item-text"><h2 class="item-name">HWMonitor</h2><p class="item-desc">Monitorowanie temperatur i napięć podzespołów.</p></div>
+      <a class="btn" href="https://www.cpuid.com/softwares/hwmonitor.html" target="_blank" rel="noopener noreferrer" aria-label="Pobierz: HWMonitor">Pobierz<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></svg></a>
+    </article>
+    <article class="item" style="--tint:var(--c-pink)">
+      <span class="avatar avatar--icon" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=infrarecorder.org&amp;sz=64" width="32" height="32" alt="" loading="lazy" data-l="I" onerror="var p=this.parentNode;p.className='avatar';p.textContent=this.dataset.l"></span>
+      <div class="item-text"><h2 class="item-name">InfraRecorder</h2><p class="item-desc">Lekki program do nagrywania płyt CD/DVD.</p></div>
+      <a class="btn" href="http://infrarecorder.org/?page_id=5" target="_blank" rel="noopener noreferrer" aria-label="Pobierz: InfraRecorder">Pobierz<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></svg></a>
+    </article>
+    <article class="item" style="--tint:var(--c-pink)">
+      <span class="avatar avatar--icon" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=www.clickteam.com&amp;sz=64" width="32" height="32" alt="" loading="lazy" data-l="I" onerror="var p=this.parentNode;p.className='avatar';p.textContent=this.dataset.l"></span>
+      <div class="item-text"><h2 class="item-name">Install Creator Pro</h2><p class="item-desc">Narzędzie do tworzenia instalatorów programów.</p></div>
+      <a class="btn" href="https://www.clickteam.com/install-creator-2" target="_blank" rel="noopener noreferrer" aria-label="Pobierz: Install Creator Pro">Pobierz<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></svg></a>
+    </article>
+    <article class="item" style="--tint:var(--c-green)">
+      <span class="avatar avatar--icon" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=www.internetdownloadmanager.com&amp;sz=64" width="32" height="32" alt="" loading="lazy" data-l="I" onerror="var p=this.parentNode;p.className='avatar';p.textContent=this.dataset.l"></span>
+      <div class="item-text"><h2 class="item-name">Internet Download Manager</h2><p class="item-desc">Przyspieszanie pobierania plików z sieci.</p></div>
+      <a class="btn" href="https://www.internetdownloadmanager.com/download.html" target="_blank" rel="noopener noreferrer" aria-label="Pobierz: Internet Download Manager">Pobierz<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></svg></a>
+    </article>
+    <article class="item" style="--tint:var(--c-orange)">
+      <span class="avatar avatar--icon" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=www.iobit.com&amp;sz=64" width="32" height="32" alt="" loading="lazy" data-l="I" onerror="var p=this.parentNode;p.className='avatar';p.textContent=this.dataset.l"></span>
+      <div class="item-text"><h2 class="item-name">IObit Uninstaller</h2><p class="item-desc">Skuteczne usuwanie niechcianych programów.</p></div>
+      <a class="btn" href="https://www.iobit.com/en/advanceduninstaller.php" target="_blank" rel="noopener noreferrer" aria-label="Pobierz: IObit Uninstaller">Pobierz<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></svg></a>
+    </article>
+    <article class="item" style="--tint:var(--c-red)">
+      <span class="avatar avatar--icon" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=www.iobit.com&amp;sz=64" width="32" height="32" alt="" loading="lazy" data-l="I" onerror="var p=this.parentNode;p.className='avatar';p.textContent=this.dataset.l"></span>
+      <div class="item-text"><h2 class="item-name">IObit Unlocker</h2><p class="item-desc">Odblokowywanie plików używanych przez inne procesy.</p></div>
+      <a class="btn" href="https://www.iobit.com/en/iobit-unlocker.php" target="_blank" rel="noopener noreferrer" aria-label="Pobierz: IObit Unlocker">Pobierz<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></svg></a>
+    </article>
+    <article class="item" style="--tint:var(--c-pink)">
+      <span class="avatar avatar--icon" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=jdownloader.org&amp;sz=64" width="32" height="32" alt="" loading="lazy" data-l="J" onerror="var p=this.parentNode;p.className='avatar';p.textContent=this.dataset.l"></span>
+      <div class="item-text"><h2 class="item-name">JDownloader 2</h2><p class="item-desc">Menedżer pobierania z serwisów hostingowych.</p></div>
+      <a class="btn" href="https://jdownloader.org/download/index" target="_blank" rel="noopener noreferrer" aria-label="Pobierz: JDownloader 2">Pobierz<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></svg></a>
+    </article>
+    <article class="item" style="--tint:var(--c-pink)">
+      <span class="avatar avatar--icon" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=localsend.org&amp;sz=64" width="32" height="32" alt="" loading="lazy" data-l="L" onerror="var p=this.parentNode;p.className='avatar';p.textContent=this.dataset.l"></span>
+      <div class="item-text"><h2 class="item-name">LocalSend</h2><p class="item-desc">Przesyłanie plików w sieci lokalnej (Open Source).</p></div>
+      <a class="btn" href="https://localsend.org/" target="_blank" rel="noopener noreferrer" aria-label="Pobierz: LocalSend">Pobierz<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></svg></a>
+    </article>
+    <article class="item" style="--tint:var(--c-red)">
+      <span class="avatar avatar--icon" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=www.macrorecorder.com&amp;sz=64" width="32" height="32" alt="" loading="lazy" data-l="M" onerror="var p=this.parentNode;p.className='avatar';p.textContent=this.dataset.l"></span>
+      <div class="item-text"><h2 class="item-name">Macro Recorder</h2><p class="item-desc">Nagrywanie i odtwarzanie automatyzacji myszy i klawiatury.</p></div>
+      <a class="btn" href="https://www.macrorecorder.com/download/" target="_blank" rel="noopener noreferrer" aria-label="Pobierz: Macro Recorder">Pobierz<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></svg></a>
+    </article>
+    <article class="item" style="--tint:var(--c-cyan)">
+      <span class="avatar avatar--icon" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=www.mipony.net&amp;sz=64" width="32" height="32" alt="" loading="lazy" data-l="M" onerror="var p=this.parentNode;p.className='avatar';p.textContent=this.dataset.l"></span>
+      <div class="item-text"><h2 class="item-name">Mipony</h2><p class="item-desc">Menedżer pobierania zoptymalizowany pod hostingi.</p></div>
+      <a class="btn" href="https://www.mipony.net/en/download/" target="_blank" rel="noopener noreferrer" aria-label="Pobierz: Mipony">Pobierz<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></svg></a>
+    </article>
+    <article class="item" style="--tint:var(--c-pink)">
+      <span class="avatar avatar--icon" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=www.msi.com&amp;sz=64" width="32" height="32" alt="" loading="lazy" data-l="M" onerror="var p=this.parentNode;p.className='avatar';p.textContent=this.dataset.l"></span>
+      <div class="item-text"><h2 class="item-name">MSI Afterburner</h2><p class="item-desc">Podkręcanie i monitorowanie kart graficznych.</p></div>
+      <a class="btn" href="https://www.msi.com/Landing/afterburner/graphics-cards" target="_blank" rel="noopener noreferrer" aria-label="Pobierz: MSI Afterburner">Pobierz<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></svg></a>
+    </article>
+    <article class="item" style="--tint:var(--c-gold)">
+      <span class="avatar avatar--icon" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=www.fjsoft.at&amp;sz=64" width="32" height="32" alt="" loading="lazy" data-l="M" onerror="var p=this.parentNode;p.className='avatar';p.textContent=this.dataset.l"></span>
+      <div class="item-text"><h2 class="item-name">MyPhoneExplorer</h2><p class="item-desc">Zarządzanie telefonem z poziomu komputera.</p></div>
+      <a class="btn" href="https://www.fjsoft.at/en/downloads.php" target="_blank" rel="noopener noreferrer" aria-label="Pobierz: MyPhoneExplorer">Pobierz<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></svg></a>
+    </article>
+    <article class="item" style="--tint:var(--c-green)">
+      <span class="avatar avatar--icon" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=notepad-plus-plus.org&amp;sz=64" width="32" height="32" alt="" loading="lazy" data-l="N" onerror="var p=this.parentNode;p.className='avatar';p.textContent=this.dataset.l"></span>
+      <div class="item-text"><h2 class="item-name">Notepad++</h2><p class="item-desc">Zaawansowany edytor tekstu i kodu.</p></div>
+      <a class="btn" href="https://notepad-plus-plus.org/downloads/" target="_blank" rel="noopener noreferrer" aria-label="Pobierz: Notepad++">Pobierz<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></svg></a>
+    </article>
+    <article class="item" style="--tint:var(--c-blue)">
+      <span class="avatar avatar--icon" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=obsproject.com&amp;sz=64" width="32" height="32" alt="" loading="lazy" data-l="O" onerror="var p=this.parentNode;p.className='avatar';p.textContent=this.dataset.l"></span>
+      <div class="item-text"><h2 class="item-name">OBS Studio</h2><p class="item-desc">Nagrywanie ekranu i streaming wideo.</p></div>
+      <a class="btn" href="https://obsproject.com/download" target="_blank" rel="noopener noreferrer" aria-label="Pobierz: OBS Studio">Pobierz<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></svg></a>
+    </article>
+    <article class="item" style="--tint:var(--c-cyan)">
+      <span class="avatar avatar--icon" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=playnite.link&amp;sz=64" width="32" height="32" alt="" loading="lazy" data-l="P" onerror="var p=this.parentNode;p.className='avatar';p.textContent=this.dataset.l"></span>
+      <div class="item-text"><h2 class="item-name">Playnite</h2><p class="item-desc">Uniwersalny menedżer biblioteki gier.</p></div>
+      <a class="btn" href="https://playnite.link/" target="_blank" rel="noopener noreferrer" aria-label="Pobierz: Playnite">Pobierz<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></svg></a>
+    </article>
+    <article class="item" style="--tint:var(--c-cyan)">
+      <span class="avatar avatar--icon" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=microsoft.com&amp;sz=64" width="32" height="32" alt="" loading="lazy" data-l="P" onerror="var p=this.parentNode;p.className='avatar';p.textContent=this.dataset.l"></span>
+      <div class="item-text"><h2 class="item-name">PowerToys</h2><p class="item-desc">Zestaw narzędzi od Microsoftu dla zaawansowanych.</p></div>
+      <a class="btn" href="https://apps.microsoft.com/store/detail/microsoft-powertoys/XP89DCGQ3K6VLD" target="_blank" rel="noopener noreferrer" aria-label="Pobierz: PowerToys">Pobierz<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></svg></a>
+    </article>
+    <article class="item" style="--tint:var(--c-violet)">
+      <span class="avatar avatar--icon" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=www.chiark.greenend.org.uk&amp;sz=64" width="32" height="32" alt="" loading="lazy" data-l="P" onerror="var p=this.parentNode;p.className='avatar';p.textContent=this.dataset.l"></span>
+      <div class="item-text"><h2 class="item-name">PuTTY</h2><p class="item-desc">Klient SSH i Telnet do połączeń zdalnych.</p></div>
+      <a class="btn" href="https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html" target="_blank" rel="noopener noreferrer" aria-label="Pobierz: PuTTY">Pobierz<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></svg></a>
+    </article>
+    <article class="item" style="--tint:var(--c-orange)">
+      <span class="avatar avatar--icon" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=www.qbittorrent.org&amp;sz=64" width="32" height="32" alt="" loading="lazy" data-l="Q" onerror="var p=this.parentNode;p.className='avatar';p.textContent=this.dataset.l"></span>
+      <div class="item-text"><h2 class="item-name">qBittorrent</h2><p class="item-desc">Lekki i darmowy klient sieci BitTorrent.</p></div>
+      <a class="btn" href="https://www.qbittorrent.org/download" target="_blank" rel="noopener noreferrer" aria-label="Pobierz: qBittorrent">Pobierz<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></svg></a>
+    </article>
+    <article class="item" style="--tint:var(--c-pink)">
+      <span class="avatar avatar--icon" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=www.reaper.fm&amp;sz=64" width="32" height="32" alt="" loading="lazy" data-l="R" onerror="var p=this.parentNode;p.className='avatar';p.textContent=this.dataset.l"></span>
+      <div class="item-text"><h2 class="item-name">REAPER</h2><p class="item-desc">Profesjonalna stacja robocza audio (DAW).</p></div>
+      <a class="btn" href="https://www.reaper.fm/download.php" target="_blank" rel="noopener noreferrer" aria-label="Pobierz: REAPER">Pobierz<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></svg></a>
+    </article>
+    <article class="item" style="--tint:var(--c-orange)">
+      <span class="avatar avatar--icon" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=rufus.ie&amp;sz=64" width="32" height="32" alt="" loading="lazy" data-l="R" onerror="var p=this.parentNode;p.className='avatar';p.textContent=this.dataset.l"></span>
+      <div class="item-text"><h2 class="item-name">Rufus</h2><p class="item-desc">Tworzenie bootowalnych nośników USB.</p></div>
+      <a class="btn" href="https://rufus.ie/" target="_blank" rel="noopener noreferrer" aria-label="Pobierz: Rufus">Pobierz<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></svg></a>
+    </article>
+    <article class="item" style="--tint:var(--c-violet)">
+      <span class="avatar avatar--icon" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=www.spotify.com&amp;sz=64" width="32" height="32" alt="" loading="lazy" data-l="S" onerror="var p=this.parentNode;p.className='avatar';p.textContent=this.dataset.l"></span>
+      <div class="item-text"><h2 class="item-name">Spotify</h2><p class="item-desc">Odtwarzacz muzyki i podcastów w chmurze.</p></div>
+      <a class="btn" href="https://www.spotify.com/download/" target="_blank" rel="noopener noreferrer" aria-label="Pobierz: Spotify">Pobierz<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></svg></a>
+    </article>
+    <article class="item" style="--tint:var(--c-cyan)">
+      <span class="avatar avatar--icon" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=store.steampowered.com&amp;sz=64" width="32" height="32" alt="" loading="lazy" data-l="S" onerror="var p=this.parentNode;p.className='avatar';p.textContent=this.dataset.l"></span>
+      <div class="item-text"><h2 class="item-name">Steam</h2><p class="item-desc">Największa platforma cyfrowej dystrybucji gier.</p></div>
+      <a class="btn" href="https://store.steampowered.com/about/" target="_blank" rel="noopener noreferrer" aria-label="Pobierz: Steam">Pobierz<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></svg></a>
+    </article>
+    <article class="item" style="--tint:var(--c-violet)">
+      <span class="avatar avatar--icon" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=www.teamspeak.com&amp;sz=64" width="32" height="32" alt="" loading="lazy" data-l="T" onerror="var p=this.parentNode;p.className='avatar';p.textContent=this.dataset.l"></span>
+      <div class="item-text"><h2 class="item-name">TeamSpeak</h2><p class="item-desc">Komunikator głosowy dla graczy.</p></div>
+      <a class="btn" href="https://www.teamspeak.com/en/downloads/" target="_blank" rel="noopener noreferrer" aria-label="Pobierz: TeamSpeak">Pobierz<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></svg></a>
+    </article>
+    <article class="item" style="--tint:var(--c-orange)">
+      <span class="avatar avatar--icon" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=www.teamviewer.com&amp;sz=64" width="32" height="32" alt="" loading="lazy" data-l="T" onerror="var p=this.parentNode;p.className='avatar';p.textContent=this.dataset.l"></span>
+      <div class="item-text"><h2 class="item-name">TeamViewer</h2><p class="item-desc">Zdalne sterowanie i pomoc techniczna online.</p></div>
+      <a class="btn" href="https://www.teamviewer.com/pl/download/windows/" target="_blank" rel="noopener noreferrer" aria-label="Pobierz: TeamViewer">Pobierz<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></svg></a>
+    </article>
+    <article class="item" style="--tint:var(--c-orange)">
+      <span class="avatar avatar--icon" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=www.thunderbird.net&amp;sz=64" width="32" height="32" alt="" loading="lazy" data-l="T" onerror="var p=this.parentNode;p.className='avatar';p.textContent=this.dataset.l"></span>
+      <div class="item-text"><h2 class="item-name">Thunderbird</h2><p class="item-desc">Darmowy i bezpieczny klient poczty e-mail.</p></div>
+      <a class="btn" href="https://www.thunderbird.net/pl/" target="_blank" rel="noopener noreferrer" aria-label="Pobierz: Thunderbird">Pobierz<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></svg></a>
+    </article>
+    <article class="item" style="--tint:var(--c-cyan)">
+      <span class="avatar avatar--icon" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=www.tightvnc.com&amp;sz=64" width="32" height="32" alt="" loading="lazy" data-l="T" onerror="var p=this.parentNode;p.className='avatar';p.textContent=this.dataset.l"></span>
+      <div class="item-text"><h2 class="item-name">TightVNC</h2><p class="item-desc">Bezpłatne oprogramowanie do zdalnego pulpitu.</p></div>
+      <a class="btn" href="https://www.tightvnc.com/download.php" target="_blank" rel="noopener noreferrer" aria-label="Pobierz: TightVNC">Pobierz<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></svg></a>
+    </article>
+    <article class="item" style="--tint:var(--c-violet)">
+      <span class="avatar avatar--icon" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=www.ghisler.com&amp;sz=64" width="32" height="32" alt="" loading="lazy" data-l="T" onerror="var p=this.parentNode;p.className='avatar';p.textContent=this.dataset.l"></span>
+      <div class="item-text"><h2 class="item-name">Total Commander</h2><p class="item-desc">Zaawansowany menedżer plików dla Windows.</p></div>
+      <a class="btn" href="https://www.ghisler.com/download.htm" target="_blank" rel="noopener noreferrer" aria-label="Pobierz: Total Commander">Pobierz<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></svg></a>
+    </article>
+    <article class="item" style="--tint:var(--c-cyan)">
+      <span class="avatar avatar--icon" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=github.com&amp;sz=64" width="32" height="32" alt="" loading="lazy" data-l="T" onerror="var p=this.parentNode;p.className='avatar';p.textContent=this.dataset.l"></span>
+      <div class="item-text"><h2 class="item-name">TrafficMonitor</h2><p class="item-desc">Monitorowanie prędkości sieci na pasku zadań.</p></div>
+      <a class="btn" href="https://github.com/zhongyang219/TrafficMonitor/releases" target="_blank" rel="noopener noreferrer" aria-label="Pobierz: TrafficMonitor">Pobierz<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></svg></a>
+    </article>
+    <article class="item" style="--tint:var(--c-gold)">
+      <span class="avatar avatar--icon" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=ubisoftconnect.com&amp;sz=64" width="32" height="32" alt="" loading="lazy" data-l="U" onerror="var p=this.parentNode;p.className='avatar';p.textContent=this.dataset.l"></span>
+      <div class="item-text"><h2 class="item-name">Ubisoft Connect</h2><p class="item-desc">Platforma do gier wydawnictwa Ubisoft.</p></div>
+      <a class="btn" href="https://ubisoftconnect.com/" target="_blank" rel="noopener noreferrer" aria-label="Pobierz: Ubisoft Connect">Pobierz<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></svg></a>
+    </article>
+    <article class="item" style="--tint:var(--c-cyan)">
+      <span class="avatar avatar--icon" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=vegascreativesoftware.com&amp;sz=64" width="32" height="32" alt="" loading="lazy" data-l="V" onerror="var p=this.parentNode;p.className='avatar';p.textContent=this.dataset.l"></span>
+      <div class="item-text"><h2 class="item-name">VEGAS Pro</h2><p class="item-desc">Zaawansowany system montażu wideo.</p></div>
+      <a class="btn" href="https://www.instalki.pl/download/programy/windows/multimedia/obrobka-video/vegas-pro/" target="_blank" rel="noopener noreferrer" aria-label="Pobierz: VEGAS Pro">Pobierz<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></svg></a>
+    </article>
+    <article class="item" style="--tint:var(--c-blue)">
+      <span class="avatar avatar--icon" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=www.ventoy.net&amp;sz=64" width="32" height="32" alt="" loading="lazy" data-l="V" onerror="var p=this.parentNode;p.className='avatar';p.textContent=this.dataset.l"></span>
+      <div class="item-text"><h2 class="item-name">Ventoy</h2><p class="item-desc">Tworzenie multibootowalnych nośników USB.</p></div>
+      <a class="btn" href="https://www.ventoy.net/en/download.html" target="_blank" rel="noopener noreferrer" aria-label="Pobierz: Ventoy">Pobierz<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></svg></a>
+    </article>
+    <article class="item" style="--tint:var(--c-gold)">
+      <span class="avatar avatar--icon" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=www.videolan.org&amp;sz=64" width="32" height="32" alt="" loading="lazy" data-l="V" onerror="var p=this.parentNode;p.className='avatar';p.textContent=this.dataset.l"></span>
+      <div class="item-text"><h2 class="item-name">VLC Media Player</h2><p class="item-desc">Uniwersalny odtwarzacz plików multimedialnych.</p></div>
+      <a class="btn" href="https://www.videolan.org/vlc/" target="_blank" rel="noopener noreferrer" aria-label="Pobierz: VLC Media Player">Pobierz<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></svg></a>
+    </article>
+    <article class="item" style="--tint:var(--c-orange)">
+      <span class="avatar avatar--icon" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=github.com&amp;sz=64" width="32" height="32" alt="" loading="lazy" data-l="V" onerror="var p=this.parentNode;p.className='avatar';p.textContent=this.dataset.l"></span>
+      <div class="item-text"><h2 class="item-name">Volume2</h2><p class="item-desc">Zaawansowany zamiennik systemowej regulacji głośności.</p></div>
+      <a class="btn" href="https://github.com/irzyxa/Volume2" target="_blank" rel="noopener noreferrer" aria-label="Pobierz: Volume2">Pobierz<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></svg></a>
+    </article>
+    <article class="item" style="--tint:var(--c-pink)">
+      <span class="avatar avatar--icon" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=winaerotweaker.com&amp;sz=64" width="32" height="32" alt="" loading="lazy" data-l="W" onerror="var p=this.parentNode;p.className='avatar';p.textContent=this.dataset.l"></span>
+      <div class="item-text"><h2 class="item-name">Winaero Tweaker</h2><p class="item-desc">Narzędzie do personalizacji ukrytych ustawień Windows.</p></div>
+      <a class="btn" href="https://winaerotweaker.com/" target="_blank" rel="noopener noreferrer" aria-label="Pobierz: Winaero Tweaker">Pobierz<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></svg></a>
+    </article>
+    <article class="item" style="--tint:var(--c-cyan)">
+      <span class="avatar avatar--icon" aria-hidden="true"><img src="https://xoutput.org/wp-content/uploads/2025/12/favicon-300x300.png" width="32" height="32" alt="" loading="lazy" data-l="X" onerror="var p=this.parentNode;p.className='avatar';p.textContent=this.dataset.l"></span>
+      <div class="item-text"><h2 class="item-name">XOutput</h2><p class="item-desc">Emulacja kontrolera Xbox 360 dla padów DirectInput.</p></div>
+      <a class="btn" href="https://github.com/jk-5/PS1Install/raw/refs/heads/main/Files/Setup_XOutput_3.32.exe" target="_blank" rel="noopener noreferrer" aria-label="Pobierz: XOutput">Pobierz<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></svg></a>
+    </article>
+  </div>
+  <p class="empty" data-empty>Brak programów pasujących do wyszukiwania.</p>
+</main>
+
+<footer class="footer">
+  <div class="wrap"><p>&copy; 2026 J.K Serwis PC</p></div>
+</footer>
+
+<script src="app.js" defer></script>
+<script src="fluid.js" defer></script>
 </body>
 </html>

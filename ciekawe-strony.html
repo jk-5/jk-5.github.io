@@ -1,213 +1,68 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ciekawe Strony | J.K Serwis PC</title>
-    <link rel="icon" type="image/x-icon" href="https://github.com/jk-5/jk-5.github.io/raw/refs/heads/main/favicon.ico">
-    <style>
-        body {
-            font-family: 'Segoe UI', Roboto, sans-serif;
-            /* Idealna czerń OLED */
-            background: #000000;
-            color: #e0e0e0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-            padding: 40px 0;
-            overflow-x: hidden;
-        }
-
-        /* Tło animowane */
-        #fluid-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 0;
-        }
-
-        .container {
-            /* Glassmorphism */
-            background: rgba(30, 30, 35, 0.85);
-            backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
-            
-            padding: 2.5rem;
-            border-radius: 20px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.8);
-            max-width: 650px;
-            width: 90%;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            text-align: center;
-            position: relative;
-            z-index: 1;
-            pointer-events: none;
-        }
-
-        .logo {
-            max-width: 280px;
-            width: 100%;
-            height: auto;
-            margin: 0 auto 25px auto;
-            display: block;
-            filter: drop-shadow(0 0 15px rgba(0,0,0,0.7));
-        }
-
-        h1 { 
-            color: #ffffff; 
-            font-size: 1.6rem; 
-            margin-bottom: 25px; 
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-            padding-bottom: 15px;
-        }
-
-        .web-list {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            pointer-events: auto; /* Aktywacja kliknięć wewnątrz kontenera */
-        }
-
-        .web-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: rgba(255, 255, 255, 0.04);
-            padding: 18px 25px;
-            border-radius: 12px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            text-align: left;
-        }
-
-        .web-item:hover {
-            background: rgba(255, 255, 255, 0.08);
-            transform: scale(1.02);
-            border-color: rgba(255, 255, 255, 0.2);
-        }
-
-        .web-info {
-            flex: 1;
-            padding-right: 15px;
-        }
-
-        .web-name {
-            display: block;
-            font-weight: bold;
-            color: #ffffff;
-            font-size: 1.1rem;
-        }
-
-        .web-desc {
-            font-size: 0.85rem;
-            color: #b0b0b0;
-            display: block;
-            margin-top: 5px;
-            line-height: 1.4;
-        }
-
-        .btn-visit {
-            color: white;
-            text-decoration: none;
-            padding: 8px 20px;
-            border-radius: 8px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            transition: 0.2s;
-            white-space: nowrap;
-            background: #6f42c1; /* Domyślny fioletowy */
-        }
-
-        .btn-visit:hover { 
-            filter: brightness(1.2);
-            box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
-        }
-
-        .btn-back {
-            display: inline-block;
-            margin-top: 35px;
-            color: #888;
-            text-decoration: none;
-            font-size: 0.9rem;
-            transition: 0.3s;
-            pointer-events: auto;
-        }
-
-        .btn-back:hover { color: #0078d4; }
-
-        /* Media queries dla urządzeń mobilnych */
-        @media (max-width: 500px) {
-            .web-item { flex-direction: column; text-align: center; gap: 15px; }
-            .web-info { padding-right: 0; }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ciekawe Strony | J.K Serwis PC</title>
+  <meta name="description" content="J.K Serwis PC: programy, systemy operacyjne, instrukcje i ciekawe strony.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#07080d">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="stylesheet" href="style.css">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
 
-    <!-- Animacja Fluid w tle -->
-    <canvas id="fluid-canvas"></canvas>
+<canvas id="fluid-canvas" aria-hidden="true"></canvas>
 
-    <div class="container">
-        <img src="logo.png" alt="J.K Serwis PC Logo" class="logo">
-        
-        <h1>Ciekawe Strony</h1>
-        
-        <div class="web-list">
-			<!-- Moje gry -->
-            <div class="web-item" style="border-left: 4px solid #f44336;">
-                <div class="web-info">
-                    <span class="web-name">Moje gry</span>
-                    <span class="web-desc">Klasyczne, proste gry przeglądarkowe.</span>
-                </div>
-                <a href="games.html" target="_blank" class="btn-visit" style="background: #f44336;">Sprawdź</a>
-            </div>
-			
-            <!-- AdGuard DNS -->
-            <div class="web-item" style="border-left: 4px solid #6f42c1;">
-                <div class="web-info">
-                    <span class="web-name">AdGuard DNS</span>
-                    <span class="web-desc">Skuteczne blokowanie reklam na poziomie sieciowym bez dodatkowych aplikacji.</span>
-                </div>
-                <a href="adguard.html" class="btn-visit">Adresy</a>
-            </div>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="index.html"><img src="logo-mark.png" width="41" height="36" alt=""><span>J.K Serwis PC</span></a>
+    <nav class="nav" aria-label="Główna nawigacja"><a href="programy.html">Podstawowe</a><a href="opcjonalne.html">Opcjonalne</a><a href="systemy.html">Systemy</a><a href="instrukcje.html">Instrukcje</a><a href="ciekawe-strony.html" aria-current="page">Ciekawe strony</a></nav>
+    <button class="icon-btn theme-toggle" type="button" aria-label="Przełącz motyw jasny/ciemny" title="Przełącz motyw"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 000-17z" fill="currentColor"/></svg></button>
+  </div>
+</header>
 
-            <!-- Projekt SpotX -->
-            <div class="web-item" style="border-left: 4px solid #1db954;">
-                <div class="web-info">
-                    <span class="web-name">SpotX - Spotify No-Ads</span>
-                    <span class="web-desc">Modyfikacja Spotify na Windows: blokuje reklamy i odblokowuje funkcje premium.</span>
-                </div>
-                <a href="https://github.com/SpotX-Official/SpotX" target="_blank" class="btn-visit" style="background: #1db954;">GitHub</a>
-            </div>
+<main class="wrap">
+  <section class="page-head">
+    <a class="back" href="index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m0 0l6-6m-6 6l6 6"/></svg>Powrót do menu głównego</a>
+    <h1>Ciekawe strony</h1>
+  </section>
 
-            <!-- Projekt SmartTube -->
-            <div class="web-item" style="border-left: 4px solid #ff0000;">
-                <div class="web-info">
-                    <span class="web-name">TizenTube Cobalt (Android TV)</span>
-                    <span class="web-desc">Brak reklam na YouTube, SponsorBlock i obsługa 4K na telewizorach z Androidem.</span>
-                </div>
-                <a href="https://github.com/reisxd/TizenTubeCobalt" target="_blank" class="btn-visit" style="background: #ff0000;">GitHub</a>
-            </div>
+  <div class="grid grid--wide">
+    <article class="item" style="--tint:var(--c-orange)">
+      <span class="avatar avatar--icon" aria-hidden="true"><img src="favicon.ico" width="32" height="32" alt="" loading="lazy" data-l="G" onerror="var p=this.parentNode;p.className='avatar';p.textContent=this.dataset.l"></span>
+      <div class="item-text"><h2 class="item-name">Moje gry</h2><p class="item-desc">Klasyczne, proste gry przeglądarkowe.</p></div>
+      <a class="btn" href="games.html" aria-label="Sprawdź: Moje gry">Sprawdź<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></a>
+    </article>
+    <article class="item" style="--tint:var(--c-violet)">
+      <span class="avatar avatar--icon" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=adguard.com&amp;sz=64" width="32" height="32" alt="" loading="lazy" data-l="A" onerror="var p=this.parentNode;p.className='avatar';p.textContent=this.dataset.l"></span>
+      <div class="item-text"><h2 class="item-name">AdGuard DNS</h2><p class="item-desc">Skuteczne blokowanie reklam na poziomie sieciowym bez dodatkowych aplikacji.</p></div>
+      <a class="btn" href="adguard.html" aria-label="Adresy: AdGuard DNS">Adresy<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></a>
+    </article>
+    <article class="item" style="--tint:var(--c-green)">
+      <span class="avatar avatar--icon" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=github.com&amp;sz=64" width="32" height="32" alt="" loading="lazy" data-l="S" onerror="var p=this.parentNode;p.className='avatar';p.textContent=this.dataset.l"></span>
+      <div class="item-text"><h2 class="item-name">SpotX - Spotify No-Ads</h2><p class="item-desc">Modyfikacja Spotify na Windows: blokuje reklamy i odblokowuje funkcje premium.</p></div>
+      <a class="btn" href="https://github.com/SpotX-Official/SpotX" target="_blank" rel="noopener noreferrer" aria-label="GitHub: SpotX - Spotify No-Ads">GitHub<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4a2 2 0 01-2 2H6a2 2 0 01-2-2V8a2 2 0 012-2h4"/></svg></a>
+    </article>
+    <article class="item" style="--tint:var(--c-red)">
+      <span class="avatar avatar--icon" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=github.com&amp;sz=64" width="32" height="32" alt="" loading="lazy" data-l="T" onerror="var p=this.parentNode;p.className='avatar';p.textContent=this.dataset.l"></span>
+      <div class="item-text"><h2 class="item-name">TizenTube Cobalt (Android TV)</h2><p class="item-desc">Brak reklam na YouTube, SponsorBlock i obsługa 4K na telewizorach z Androidem.</p></div>
+      <a class="btn" href="https://github.com/reisxd/TizenTubeCobalt" target="_blank" rel="noopener noreferrer" aria-label="GitHub: TizenTube Cobalt (Android TV)">GitHub<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4a2 2 0 01-2 2H6a2 2 0 01-2-2V8a2 2 0 012-2h4"/></svg></a>
+    </article>
+    <article class="item" style="--tint:var(--c-blue)">
+      <span class="avatar avatar--icon" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=github.com&amp;sz=64" width="32" height="32" alt="" loading="lazy" data-l="M" onerror="var p=this.parentNode;p.className='avatar';p.textContent=this.dataset.l"></span>
+      <div class="item-text"><h2 class="item-name">Morphe Manager (Android)</h2><p class="item-desc">Następca ReVanced Manager: blokowanie reklam w YouTube i modyfikowanie aplikacji.</p></div>
+      <a class="btn" href="https://github.com/MorpheApp/morphe-manager" target="_blank" rel="noopener noreferrer" aria-label="GitHub: Morphe Manager (Android)">GitHub<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4a2 2 0 01-2 2H6a2 2 0 01-2-2V8a2 2 0 012-2h4"/></svg></a>
+    </article>
+  </div>
+</main>
 
-            <!-- Projekt ReVanced -->
-            <div class="web-item" style="border-left: 4px solid #7084fd;">
-                <div class="web-info">
-                    <span class="web-name">Morphe Manager (Android)</span>
-                    <span class="web-desc">Następca ReVanced Manager: blokowanie reklam w YouTube i modyfikowanie aplikacji.</span>
-                </div>
-                <a href="https://github.com/MorpheApp/morphe-manager" target="_blank" class="btn-visit" style="background: #7084fd;">GitHub</a>
-            </div>
-        </div>
+<footer class="footer">
+  <div class="wrap"><p>&copy; 2026 J.K Serwis PC</p></div>
+</footer>
 
-        <a href="index.html" class="btn-back">← Powrót do menu głównego</a>
-    </div>
-
-    <!-- Podpięcie skryptu animacji -->
-    <script src="fluid.js"></script>
-
+<script src="app.js" defer></script>
+<script src="fluid.js" defer></script>
 </body>
 </html>

@@ -1,211 +1,73 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Programy Podstawowe | J.K Serwis PC</title>
-    <link rel="icon" type="image/x-icon" href="https://github.com/jk-5/jk-5.github.io/raw/refs/heads/main/favicon.ico">
-    <style>
-        body {
-            font-family: 'Segoe UI', Roboto, sans-serif;
-            /* Zmiana: Idealna czerń pod OLED */
-            background: #000000;
-            color: #e0e0e0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-            padding: 40px 0;
-            overflow-x: hidden;
-        }
-
-        /* Styl dla płótna animacji */
-        #fluid-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 0;
-        }
-
-        .container {
-            /* Zmiana: Efekt szklanego kontenera */
-            background: rgba(30, 30, 35, 0.85);
-            backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
-            
-            padding: 2.5rem;
-            border-radius: 20px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.8);
-            max-width: 600px;
-            width: 90%;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            
-            position: relative;
-            z-index: 1;
-            pointer-events: none; /* Pozwala malować pod menu */
-        }
-
-        .logo {
-            max-width: 280px;
-            width: 100%;
-            height: auto;
-            margin: 0 auto 25px auto;
-            display: block;
-            filter: drop-shadow(0 0 15px rgba(0,0,0,0.7));
-        }
-
-        h1 { 
-            color: #ffffff; 
-            font-size: 1.6rem; 
-            margin-bottom: 25px; 
-            text-align: center;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-            padding-bottom: 15px;
-        }
-
-        .download-list {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            pointer-events: auto; /* Przywrócenie interakcji dla listy */
-        }
-
-        .item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: rgba(255, 255, 255, 0.04);
-            padding: 15px 20px;
-            border-radius: 12px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            transition: 0.2s;
-            text-align: left;
-        }
-
-        .item:hover {
-            background: rgba(255, 255, 255, 0.08);
-            transform: translateX(5px);
-        }
-
-        .item-text {
-            flex: 1;
-            padding-right: 20px;
-        }
-
-        .item-name {
-            display: block;
-            font-weight: bold;
-            color: #ffffff;
-            font-size: 1.05rem;
-            margin-bottom: 4px;
-        }
-
-        .item-desc {
-            display: block;
-            font-size: 0.85rem;
-            color: #b0b0b0;
-            line-height: 1.4;
-        }
-
-        .btn-download {
-            background: #0078d4;
-            color: white;
-            text-decoration: none;
-            padding: 8px 18px;
-            border-radius: 8px;
-            font-size: 0.9rem;
-            font-weight: 500;
-            white-space: nowrap;
-            transition: 0.2s;
-        }
-
-        .btn-download:hover { 
-            background: #0086f0;
-            box-shadow: 0 0 15px rgba(0, 120, 212, 0.4);
-        }
-
-        .btn-back {
-            display: inline-block;
-            margin-top: 35px;
-            color: #888;
-            text-decoration: none;
-            font-size: 0.9rem;
-            transition: 0.3s;
-            pointer-events: auto; /* Przywrócenie klikalności */
-        }
-
-        .btn-back:hover { color: #0078d4; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Programy Podstawowe | J.K Serwis PC</title>
+  <meta name="description" content="J.K Serwis PC: programy, systemy operacyjne, instrukcje i ciekawe strony.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#07080d">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="stylesheet" href="style.css">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
 
-    <!-- Element tła -->
-    <canvas id="fluid-canvas"></canvas>
+<canvas id="fluid-canvas" aria-hidden="true"></canvas>
 
-    <div class="container">
-        <img src="logo.png" alt="J.K Serwis PC Logo" class="logo">
-        
-        <h1>Programy Podstawowe</h1>
-        
-        <div class="download-list">
-		
-            <div class="item">
-                <div class="item-text">
-                    <span class="item-name">Google Chrome</span>
-                    <span class="item-desc">Najpopularniejsza, szybka i bezpieczna przeglądarkka internetowa.</span>
-                </div>
-                <a href="https://www.google.com/chrome/" target="_blank" class="btn-download">Pobierz</a>
-            </div>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="index.html"><img src="logo-mark.png" width="41" height="36" alt=""><span>J.K Serwis PC</span></a>
+    <nav class="nav" aria-label="Główna nawigacja"><a href="programy.html" aria-current="page">Podstawowe</a><a href="opcjonalne.html">Opcjonalne</a><a href="systemy.html">Systemy</a><a href="instrukcje.html">Instrukcje</a><a href="ciekawe-strony.html">Ciekawe strony</a></nav>
+    <button class="icon-btn theme-toggle" type="button" aria-label="Przełącz motyw jasny/ciemny" title="Przełącz motyw"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 000-17z" fill="currentColor"/></svg></button>
+  </div>
+</header>
 
-            <div class="item">
-                <div class="item-text">
-                    <span class="item-name">IrfanView</span>
-                    <span class="item-desc">Lekka i szybka przeglądarka grafiki obsługująca niemal wszystkie formaty.</span>
-                </div>
-                <a href="https://www.irfanview.com/64bit.htm" target="_blank" class="btn-download">Pobierz</a>
-            </div>
+<main class="wrap">
+  <section class="page-head">
+    <a class="back" href="index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m0 0l6-6m-6 6l6 6"/></svg>Powrót do menu głównego</a>
+    <h1>Programy podstawowe</h1>
+  </section>
 
-            <div class="item">
-                <div class="item-text">
-                    <span class="item-name">K-Lite Codec Pack Mega</span>
-                    <span class="item-desc">Zestaw kodeków pozwalający na odtwarzanie dowolnego filmu i muzyki.</span>
-                </div>
-                <a href="https://codecguide.com/download_k-lite_codec_pack_mega.htm" target="_blank" class="btn-download">Pobierz</a>
-            </div>
+  <div class="grid grid--wide">
+    <article class="item" style="--tint:var(--c-cyan)">
+      <span class="avatar avatar--icon" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=www.google.com&amp;sz=64" width="32" height="32" alt="" loading="lazy" data-l="G" onerror="var p=this.parentNode;p.className='avatar';p.textContent=this.dataset.l"></span>
+      <div class="item-text"><h2 class="item-name">Google Chrome</h2><p class="item-desc">Najpopularniejsza, szybka i bezpieczna przeglądarka internetowa.</p></div>
+      <a class="btn" href="https://www.google.com/chrome/" target="_blank" rel="noopener noreferrer" aria-label="Pobierz: Google Chrome">Pobierz<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></svg></a>
+    </article>
+    <article class="item" style="--tint:var(--c-orange)">
+      <span class="avatar avatar--icon" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=www.irfanview.com&amp;sz=64" width="32" height="32" alt="" loading="lazy" data-l="I" onerror="var p=this.parentNode;p.className='avatar';p.textContent=this.dataset.l"></span>
+      <div class="item-text"><h2 class="item-name">IrfanView</h2><p class="item-desc">Lekka i szybka przeglądarka grafiki obsługująca niemal wszystkie formaty.</p></div>
+      <a class="btn" href="https://www.irfanview.com/64bit.htm" target="_blank" rel="noopener noreferrer" aria-label="Pobierz: IrfanView">Pobierz<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></svg></a>
+    </article>
+    <article class="item" style="--tint:var(--c-blue)">
+      <span class="avatar avatar--icon" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=codecguide.com&amp;sz=64" width="32" height="32" alt="" loading="lazy" data-l="K" onerror="var p=this.parentNode;p.className='avatar';p.textContent=this.dataset.l"></span>
+      <div class="item-text"><h2 class="item-name">K-Lite Codec Pack Mega</h2><p class="item-desc">Zestaw kodeków pozwalający na odtwarzanie dowolnego filmu i muzyki.</p></div>
+      <a class="btn" href="https://codecguide.com/download_k-lite_codec_pack_mega.htm" target="_blank" rel="noopener noreferrer" aria-label="Pobierz: K-Lite Codec Pack Mega">Pobierz<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></svg></a>
+    </article>
+    <article class="item" style="--tint:var(--c-pink)">
+      <span class="avatar avatar--icon" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=office.com&amp;sz=64" width="32" height="32" alt="" loading="lazy" data-l="M" onerror="var p=this.parentNode;p.className='avatar';p.textContent=this.dataset.l"></span>
+      <div class="item-text"><h2 class="item-name">Microsoft Office</h2><p class="item-desc">Pakiet biurowy (Word, Excel, PowerPoint) do pracy i nauki.</p></div>
+      <a class="btn" href="https://c2rsetup.officeapps.live.com/c2r/download.aspx?ProductreleaseID=Home2024Retail&amp;platform=x64&amp;language=pl-pl&amp;version=O16GA" target="_blank" rel="noopener noreferrer" aria-label="Pobierz: Microsoft Office">Pobierz<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></svg></a>
+    </article>
+    <article class="item" style="--tint:var(--c-blue)">
+      <span class="avatar avatar--icon" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=www.pdf-xchange.com&amp;sz=64" width="32" height="32" alt="" loading="lazy" data-l="P" onerror="var p=this.parentNode;p.className='avatar';p.textContent=this.dataset.l"></span>
+      <div class="item-text"><h2 class="item-name">PDF-XChange Editor</h2><p class="item-desc">Niezbędne narzędzie do przeglądania i drukowania dokumentów PDF.</p></div>
+      <a class="btn" href="https://www.pdf-xchange.com/product/downloads" target="_blank" rel="noopener noreferrer" aria-label="Pobierz: PDF-XChange Editor">Pobierz<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></svg></a>
+    </article>
+    <article class="item" style="--tint:var(--c-red)">
+      <span class="avatar avatar--icon" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=www.win-rar.com&amp;sz=64" width="32" height="32" alt="" loading="lazy" data-l="W" onerror="var p=this.parentNode;p.className='avatar';p.textContent=this.dataset.l"></span>
+      <div class="item-text"><h2 class="item-name">WinRAR</h2><p class="item-desc">Potężne narzędzie do kompresji i rozpakowywania plików (ZIP, RAR).</p></div>
+      <a class="btn" href="https://www.win-rar.com/download.html" target="_blank" rel="noopener noreferrer" aria-label="Pobierz: WinRAR">Pobierz<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></svg></a>
+    </article>
+  </div>
+</main>
 
-            <div class="item">
-                <div class="item-text">
-                    <span class="item-name">Microsoft Office</span>
-                    <span class="item-desc">Pakiet biurowy (Word, Excel, PowerPoint) do pracy i nauki.</span>
-                </div>
-                <a href="https://c2rsetup.officeapps.live.com/c2r/download.aspx?ProductreleaseID=Home2024Retail&platform=x64&language=pl-pl&version=O16GA" target="_blank" class="btn-download">Pobierz</a>
-            </div>
-			
-			<div class="item">
-                <div class="item-text">
-                    <span class="item-name">PDF-XChange Editor</span>
-                    <span class="item-desc">Niezbędne narzędzie do przeglądania i drukowania dokumentów PDF.</span>
-                </div>
-                <a href="https://www.pdf-xchange.com/product/downloads" target="_blank" class="btn-download">Pobierz</a>
-            </div>
+<footer class="footer">
+  <div class="wrap"><p>&copy; 2026 J.K Serwis PC</p></div>
+</footer>
 
-            <div class="item">
-                <div class="item-text">
-                    <span class="item-name">WinRAR</span>
-                    <span class="item-desc">Potężne narzędzie do kompresji i rozpakowywania plików (ZIP, RAR).</span>
-                </div>
-                <a href="https://www.win-rar.com/download.html" target="_blank" class="btn-download">Pobierz</a>
-            </div>
-        </div>
-
-        <a href="index.html" class="btn-back">← Powrót do menu głównego</a>
-    </div>
-
-    <!-- Podpięcie skryptu tła -->
-    <script src="fluid.js"></script>
-
+<script src="app.js" defer></script>
+<script src="fluid.js" defer></script>
 </body>
 </html>

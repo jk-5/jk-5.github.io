@@ -1,67 +1,82 @@
-const canvas = document.getElementById('fluid-canvas');
-const ctx = canvas.getContext('2d');
+/* J.K Serwis PC — miękka animacja pod kursorem.
+   Rysuje tylko wtedy, gdy się ruszasz (nie obciąża procesora w spoczynku)
+   i wyłącza się przy ustawieniu "ogranicz animacje". */
+(() => {
+  const canvas = document.getElementById('fluid-canvas');
+  if (!canvas || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-let width, height;
-let points = [];
-let mouseColor = 0;
+  const ctx = canvas.getContext('2d');
+  const MAX_POINTS = 180;
+  const sprites = new Map();
+  let w = 0, h = 0, raf = 0, clock = 0, last = null;
+  const points = [];
 
-function init() {
-    width = canvas.width = window.innerWidth;
-    height = canvas.height = window.innerHeight;
-}
-
-window.addEventListener('resize', init);
-init();
-
-window.addEventListener('mousemove', e => {
-    for(let i = 0; i < 4; i++) {
-        points.push(new FluidPoint(e.clientX, e.clientY));
+  // gotowy "plaster" światła dla danego odcienia (szybsze niż gradient na każdą klatkę)
+  const sprite = (hue) => {
+    const key = Math.round(hue / 6) * 6;
+    let s = sprites.get(key);
+    if (!s) {
+      s = document.createElement('canvas');
+      s.width = s.height = 128;
+      const c = s.getContext('2d');
+      const g = c.createRadialGradient(64, 64, 0, 64, 64, 64);
+      g.addColorStop(0, `hsla(${key}, 95%, 62%, 1)`);
+      g.addColorStop(0.5, `hsla(${key}, 95%, 60%, .45)`);
+      g.addColorStop(1, `hsla(${key}, 95%, 58%, 0)`);
+      c.fillStyle = g;
+      c.fillRect(0, 0, 128, 128);
+      sprites.set(key, s);
     }
-});
+    return s;
+  };
 
-class FluidPoint {
-    constructor(x, y) {
-        this.x = x;
-        this.y = y;
-        this.angle = Math.random() * Math.PI * 2;
-        this.velocity = Math.random() * 2 + 1;
-        this.vx = Math.cos(this.angle) * this.velocity;
-        this.vy = Math.sin(this.angle) * this.velocity;
-        this.life = 100;
-        this.size = Math.random() * 35 + 15;
-        this.hue = mouseColor;
+  const resize = () => {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  };
+  window.addEventListener('resize', resize);
+  resize();
+
+  const emit = (x, y) => {
+    clock += 1.2;
+    for (let i = 0; i < 3; i++) {
+      if (points.length >= MAX_POINTS) points.shift();
+      const angle = Math.random() * Math.PI * 2;
+      const speed = Math.random() * 1.6 + 0.5;
+      const accent = Math.random() < 0.22; // co jakiś czas ciepły, bursztynowy akcent z logo
+      points.push({
+        x, y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        life: 1,
+        size: Math.random() * 30 + 22,
+        hue: accent ? 32 : 205 + 60 * (0.5 + 0.5 * Math.sin(clock * 0.05)),
+      });
     }
+    if (!raf) raf = requestAnimationFrame(frame);
+  };
 
-    update() {
-        this.x += this.vx;
-        this.y += this.vy;
-        this.life -= 0.6;
-        this.size += 0.4;
-        this.vx *= 0.97;
-        this.vy *= 0.97;
-    }
-
-    draw() {
-        ctx.beginPath();
-        const gradient = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, this.size);
-        gradient.addColorStop(0, `hsla(${this.hue}, 100%, 50%, ${this.life / 100})`);
-        gradient.addColorStop(1, `hsla(${this.hue}, 100%, 50%, 0)`);
-        ctx.fillStyle = gradient;
-        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        ctx.fill();
-    }
-}
-
-function animate() {
-    ctx.fillStyle = 'rgba(0, 0, 0, 0.08)';
-    ctx.fillRect(0, 0, width, height);
-    mouseColor = (mouseColor + 1) % 360;
+  const frame = () => {
+    ctx.clearRect(0, 0, w, h);
     for (let i = points.length - 1; i >= 0; i--) {
-        points[i].update();
-        points[i].draw();
-        if (points[i].life <= 0) points.splice(i, 1);
+      const p = points[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vx *= 0.97;
+      p.vy *= 0.97;
+      p.life -= 0.007;
+      p.size += 0.35;
+      if (p.life <= 0) { points.splice(i, 1); continue; }
+      ctx.globalAlpha = p.life * 0.36;
+      ctx.drawImage(sprite(p.hue), p.x - p.size, p.y - p.size, p.size * 2, p.size * 2);
     }
-    requestAnimationFrame(animate);
-}
+    ctx.globalAlpha = 1;
+    raf = points.length ? requestAnimationFrame(frame) : 0;
+  };
 
-animate();
+  window.addEventListener('pointermove', (e) => {
+    if (last && Math.hypot(e.clientX - last.x, e.clientY - last.y) < 8) return;
+    last = { x: e.clientX, y: e.clientY };
+    emit(e.clientX, e.clientY);
+  }, { passive: true });
+})();

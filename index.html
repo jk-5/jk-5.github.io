@@ -1,147 +1,78 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>J.K Serwis PC</title>
-    
-    <link rel="icon" type="image/x-icon" href="https://github.com/jk-5/jk-5.github.io/raw/refs/heads/main/favicon.ico">
-
-    <style>
-        body {
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            /* Zmiana: Idealna czerń pod efekt OLED */
-            background: #000000; 
-            color: #e0e0e0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-            text-align: center;
-            padding: 40px 0;
-            overflow: hidden; /* Ukrywamy suwaki, by animacja była tłem */
-        }
-
-        /* Dodano: Styl dla płótna animacji */
-        #fluid-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 0;
-        }
-
-        .container {
-            /* Zmiana: Mniejsza przezroczystość i Blur (szkło) */
-            background: rgba(30, 30, 35, 0.85);
-            backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
-            
-            padding: 3rem 2.5rem;
-            border-radius: 20px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.8);
-            max-width: 500px;
-            width: 90%;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            
-            /* Zmiana: Warstwy i obsługa myszy */
-            position: relative;
-            z-index: 1;
-            pointer-events: none; 
-        }
-
-        .logo {
-            max-width: 320px;
-            width: 100%;
-            height: auto;
-            margin: 0 auto 35px auto;
-            display: block;
-            filter: drop-shadow(0 0 20px rgba(0,0,0,0.7));
-        }
-
-        p {
-            color: #b0b0b0;
-            margin-bottom: 30px;
-            font-size: 1.1rem;
-            letter-spacing: 0.5px;
-        }
-
-        .tiles-list {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            pointer-events: auto; /* Przywrócenie klikalności dla przycisków */
-        }
-
-        .tile {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 20px;
-            border-radius: 12px;
-            text-decoration: none;
-            color: #ffffff;
-            font-weight: 500;
-            transition: all 0.2s ease-in-out;
-            font-size: 1.1rem;
-        }
-
-        .tile:hover {
-            background: #0078d4;
-            border-color: #0086f0;
-            transform: scale(1.03);
-            box-shadow: 0 5px 20px rgba(0, 120, 212, 0.5);
-        }
-
-        .footer {
-            margin-top: 45px;
-            font-size: 0.8rem;
-            color: #555;
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
-            padding-top: 20px;
-            line-height: 1.6;
-            pointer-events: auto; /* Przywrócenie klikalności dla linków */
-        }
-
-        .footer a {
-            color: #666;
-            text-decoration: none;
-            transition: color 0.2s;
-        }
-
-        .footer a:hover {
-            color: #0078d4;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>J.K Serwis PC</title>
+  <meta name="description" content="J.K Serwis PC: programy, systemy operacyjne, instrukcje i ciekawe strony.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#07080d">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="stylesheet" href="style.css">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
 
-    <!-- Dodano: Element, na którym fluid.js będzie rysował -->
-    <canvas id="fluid-canvas"></canvas>
+<canvas id="fluid-canvas" aria-hidden="true"></canvas>
 
-    <div class="container">
-        <img src="logo.png" alt="J.K Serwis PC Logo" class="logo">
-        
-        <p>Wybierz kategorię:</p>
+<header class="topbar topbar--home">
+  <div class="wrap topbar-in">
+    <a class="brand" href="index.html"><img src="logo-mark.png" width="41" height="36" alt=""><span>J.K Serwis PC</span></a>
+    
+    <button class="icon-btn theme-toggle" type="button" aria-label="Przełącz motyw jasny/ciemny" title="Przełącz motyw"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 000-17z" fill="currentColor"/></svg></button>
+  </div>
+</header>
 
-        <div class="tiles-list">
-            <a href="programy.html" class="tile">Programy podstawowe</a>
-            <a href="opcjonalne.html" class="tile">Programy opcjonalne</a>
-            <a href="systemy.html" class="tile">Systemy operacyjne</a>
-            <a href="instrukcje.html" class="tile">Instrukcje</a>
-            <a href="ciekawe-strony.html" class="tile">Ciekawe strony</a>
-        </div>
-        
-        <div class="footer">
-            &copy; 2026 J.K Serwis PC | <a href="https://jk-5.github.io">jk-5.github.io</a><br>
-            Projekt: <a href="https://github.com/jk-5/PS1Install" target="_blank">PowerShell Multi Installer</a><br>
-			Version: 26.10.19.03.53
-        </div>
-    </div>
+<main class="wrap">
+  <section class="hero">
+    <img class="hero-logo" src="logo-full.png" width="380" height="281" alt="J.K Serwis PC Logo">
+    <h1 class="sr-only">J.K Serwis PC</h1>
+    <p class="eyebrow">Wybierz kategorię</p>
+  </section>
 
-    <!-- Dodano: Podpięcie zewnętrznego pliku ze skryptem -->
-    <script src="fluid.js"></script>
+  <nav class="tiles" aria-label="Kategorie">
+    <a class="tile" href="programy.html" style="--tint:var(--c-blue)">
+      <span class="tile-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></svg></span>
+      <h2 class="tile-title">Programy podstawowe</h2>
+      <p class="tile-desc">Przeglądarka, Office, kodeki, WinRAR i inne programy na start.</p>
+      <span class="tile-arrow" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></span>
+    </a>
+    <a class="tile" href="opcjonalne.html" style="--tint:var(--c-green)">
+      <span class="tile-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg></span>
+      <h2 class="tile-title">Programy opcjonalne</h2>
+      <p class="tile-desc">Dodatkowe narzędzia: multimedia, gry, diagnostyka i praca zdalna.</p>
+      <span class="tile-arrow" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></span>
+    </a>
+    <a class="tile" href="systemy.html" style="--tint:var(--c-gold)">
+      <span class="tile-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
+      <h2 class="tile-title">Systemy operacyjne</h2>
+      <p class="tile-desc">Windows 11, Windows 10 oraz starsze wersje systemu.</p>
+      <span class="tile-arrow" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></span>
+    </a>
+    <a class="tile" href="instrukcje.html" style="--tint:var(--c-red)">
+      <span class="tile-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 016.5 3H19v15H6.5A1.5 1.5 0 005 19.5v-15z"/><path d="M5 19.5A1.5 1.5 0 006.5 21H19v-3"/></svg></span>
+      <h2 class="tile-title">Instrukcje</h2>
+      <p class="tile-desc">Baza wiedzy i procedury serwisowe.</p>
+      <span class="tile-arrow" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></span>
+    </a>
+    <a class="tile" href="ciekawe-strony.html" style="--tint:var(--c-violet)">
+      <span class="tile-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5 5-2z"/></svg></span>
+      <h2 class="tile-title">Ciekawe strony</h2>
+      <p class="tile-desc">Gry, AdGuard DNS i przydatne projekty.</p>
+      <span class="tile-arrow" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></span>
+    </a>
+  </nav>
+</main>
 
+<footer class="footer">
+  <div class="wrap">
+    <p>&copy; 2026 J.K Serwis PC<span class="sep">·</span><a href="https://jk-5.github.io">jk-5.github.io</a></p>
+    <p>Projekt: <a href="https://github.com/jk-5/PS1Install" target="_blank" rel="noopener noreferrer">PowerShell Multi Installer</a></p>
+    <p>Version: 26.10.19.03.53</p>
+  </div>
+</footer>
+
+<script src="app.js" defer></script>
+<script src="fluid.js" defer></script>
 </body>
 </html>
