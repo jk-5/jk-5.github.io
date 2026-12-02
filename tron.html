@@ -1,318 +1,375 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TRON</title>
-    <style>
-        body {
-            margin: 0;
-            padding: 0;
-            background: #050505;
-            color: #00f2ff;
-            font-family: 'Segoe UI', sans-serif;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            height: 100vh;
-        }
-
-        canvas {
-            background: #000;
-            display: none;
-            cursor: none;
-        }
-
-        #ui {
-            text-align: center;
-            z-index: 20;
-            background: rgba(0, 0, 0, 0.95);
-            padding: 40px;
-            border: 1px solid #ffffff;
-            border-radius: 10px;
-            box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
-        }
-
-        /* Górna belka - BIAŁA, bez wypełnienia */
-        #top-bar {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: calc(100% - 8px);
-            height: 50px;
-            border: 2px solid #ffffff; /* Cieńsza biała linia */
-            background: transparent;
-            display: none;
-            justify-content: space-around;
-            align-items: center;
-            color: #ffffff;
-            font-weight: bold;
-            font-size: 18px;
-            z-index: 10;
-            box-sizing: border-box;
-            margin: 4px;
-        }
-
-        /* Białe ramki boczne i dolna */
-        .game-border {
-            position: absolute;
-            border: 2px solid #ffffff;
-            background: transparent;
-            z-index: 9;
-            display: none;
-            box-sizing: border-box;
-        }
-        #border-left { top: 50px; left: 4px; width: 4px; height: calc(100% - 54px); border-width: 0 0 0 2px; }
-        #border-right { top: 50px; right: 4px; width: 4px; height: calc(100% - 54px); border-width: 0 2px 0 0; }
-        #border-bottom { bottom: 4px; left: 4px; width: calc(100% - 8px); height: 4px; border-width: 0 0 2px 0; }
-
-        .heart-container { display: flex; gap: 5px; font-size: 20px; align-items: center; }
-        .p1-label { color: #00ff41; margin-right: 10px; }
-        .p2-label { color: #008cff; margin-right: 10px; }
-
-        #notification {
-            position: absolute;
-            top: 55%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            font-size: 2.5rem;
-            font-weight: bold;
-            text-align: center;
-            pointer-events: none;
-            z-index: 15;
-            display: none;
-            text-shadow: 0 0 15px currentColor;
-        }
-
-        .menu-buttons { display: flex; flex-direction: column; gap: 15px; margin-top: 25px; }
-        button {
-            padding: 12px 30px;
-            font-size: 16px;
-            background: transparent;
-            color: #ffffff;
-            border: 1px solid #ffffff;
-            cursor: pointer;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            transition: 0.2s;
-        }
-        button:hover { background: rgba(255, 255, 255, 0.1); box-shadow: 0 0 15px #ffffff; }
-        h1 { color: #ffffff; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Tron | J.K Serwis PC</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="stylesheet" href="game.css">
+  <style>
+    body { padding-top: 44px; }
+    .stage {
+      width: min(96vw, calc((100dvh - 100px) * 16 / 9), 1100px);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .hud { font-size: clamp(.7rem, 2.4vw, .95rem); }
+    .hearts { font-size: 1.15em; letter-spacing: .12em; }
+    .lost { opacity: .22; }
+    .field { position: relative; }
+    #game {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: 8px;
+      touch-action: none;
+    }
+    .notice {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 0 12px;
+      font-size: clamp(1.2rem, 5vw, 2.6rem);
+      font-weight: 800;
+      text-align: center;
+      white-space: pre-line;
+      text-shadow: 0 0 18px currentColor;
+      pointer-events: none;
+    }
+    .dialog .actions { flex-direction: column; align-items: stretch; }
+    .dialog h1 { color: #fff; }
+  </style>
 </head>
 <body>
 
-    <div id="ui">
-        <h1 id="msg">TRON</h1>
-        <p>WYBIERZ TRYB GRY</p>
-        <div class="menu-buttons">
-            <button onclick="initGame(true)">1 Gracz vs Komputer</button>
-            <button onclick="initGame(false)">2 Graczy Lokalnie</button>
-        </div>
-    </div>
+<a class="back" href="games.html">← Strefa gier</a>
+<button class="mute" type="button" data-mute></button>
 
-    <div id="top-bar">
-        <div class="heart-container">
-            <span class="p1-label">P1</span>
-            <span id="p1-hearts"></span>
-        </div>
-        <div class="heart-container">
-            <span id="p2-hearts"></span>
-            <span id="p2-name" class="p2-label">CPU</span>
-        </div>
-    </div>
+<main class="stage">
+  <div class="hud">
+    <span><span id="n1" style="color:#00ff41">Gracz 1</span> <span id="h1" class="hearts"></span></span>
+    <span><span id="h2" class="hearts"></span> <span id="n2" style="color:#2d9bff">Komputer</span></span>
+  </div>
+  <div class="field">
+    <canvas id="game" width="960" height="540" aria-label="Plansza gry Tron"></canvas>
+    <div id="notice" class="notice" aria-live="polite"></div>
+  </div>
+</main>
 
-    <div id="border-left" class="game-border"></div>
-    <div id="border-right" class="game-border"></div>
-    <div id="border-bottom" class="game-border"></div>
+<div id="overlay" class="overlay" role="dialog" aria-modal="true"></div>
 
-    <div id="notification"></div>
-    <canvas id="game"></canvas>
-
+<script src="game.js"></script>
 <script>
-    const canvas = document.getElementById('game');
-    const ctx = canvas.getContext('2d');
-    const ui = document.getElementById('ui');
-    const topBar = document.getElementById('top-bar');
-    const borders = document.querySelectorAll('.game-border');
-    const notification = document.getElementById('notification');
+(() => {
+  'use strict';
 
-    const GRID_SIZE = 4; 
-    const BAR_HEIGHT = 50;
-    const BORDER_GAP = 8;
-    
-    let gameLoop;
-    let p1, p2;
-    let grid;
-    let canvasW, canvasH;
-    let isPaused = false;
-    let vsCPU = true;
-    const FRAME_RATE = 1000 / 45; 
+  const COLS = 160, ROWS = 90, CELL = 6;
+  const W = COLS * CELL, H = ROWS * CELL;
+  const DX = [1, 0, -1, 0], DY = [0, 1, 0, -1];      // 0 prawo, 1 dół, 2 lewo, 3 góra
+  const COLORS = ['#00ff41', '#2d9bff'];
+  const STEP_MS = 1000 / 30;
+  const START_LIVES = 3;
 
-    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    function playSfx(type) {
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        if (type === 'crash') {
-            osc.type = 'square';
-            osc.frequency.setValueAtTime(100, audioCtx.currentTime);
-            osc.frequency.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.2);
-            gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
-            gain.gain.linearRampToValueAtTime(0, audioCtx.currentTime + 0.2);
-            osc.start(); osc.stop(audioCtx.currentTime + 0.2);
-        }
-        osc.connect(gain); gain.connect(audioCtx.destination);
+  const canvas = document.getElementById('game');
+  const ctx = canvas.getContext('2d');
+  const noticeEl = document.getElementById('notice');
+  const el = (id) => document.getElementById(id);
+
+  // Dwie warstwy poza ekranem: tło z ramką i ślady motorów (dorysowujemy tylko nowe pola).
+  const bg = document.createElement('canvas');
+  const trail = document.createElement('canvas');
+  bg.width = trail.width = W;
+  bg.height = trail.height = H;
+  const tctx = trail.getContext('2d');
+  (() => {
+    const g = bg.getContext('2d');
+    g.fillStyle = '#000';
+    g.fillRect(0, 0, W, H);
+    g.strokeStyle = 'rgba(0, 242, 255, .05)';
+    g.lineWidth = 1;
+    g.beginPath();
+    for (let x = 0; x <= COLS; x += 4) { g.moveTo(x * CELL + .5, 0); g.lineTo(x * CELL + .5, H); }
+    for (let y = 0; y <= ROWS; y += 4) { g.moveTo(0, y * CELL + .5); g.lineTo(W, y * CELL + .5); }
+    g.stroke();
+    g.strokeStyle = '#fff';
+    g.lineWidth = 2;
+    g.strokeRect(1, 1, W - 2, H - 2);
+  })();
+
+  const grid = new Uint8Array(COLS * ROWS);
+  const seen = new Uint32Array(COLS * ROWS);
+  let stamp = 0;
+
+  let bikes = [], vsCPU = true;
+  let phase = 'menu';                 // menu | countdown | running | crashed | paused | over
+  let pausedFrom = null;
+  let phaseT = 0, acc = 0, last = 0, dirty = true;
+  let fx = [];                        // efekt rozbicia motoru
+
+  const free = (x, y) => x >= 0 && x < COLS && y >= 0 && y < ROWS && grid[y * COLS + x] === 0;
+
+  function hearts(i) {
+    const b = bikes[i];
+    let s = '';
+    for (let k = 0; k < START_LIVES; k++) {
+      s += k < b.lives ? `<span style="color:${COLORS[i]}">♥</span>` : '<span class="lost">♥</span>';
     }
+    el('h' + (i + 1)).innerHTML = s;
+  }
 
-    class Bike {
-        constructor(color, direction, name) {
-            this.color = color;
-            this.name = name;
-            this.lives = 3;
-            this.reset(0, 0, direction);
-        }
-        reset(x, y, dir) {
-            this.x = x; this.y = y;
-            this.dir = dir; this.nextDir = dir;
-        }
-        update() {
-            this.dir = this.nextDir;
-            if (this.dir === 0) this.x += GRID_SIZE;
-            else if (this.dir === 1) this.y += GRID_SIZE;
-            else if (this.dir === 2) this.x -= GRID_SIZE;
-            else if (this.dir === 3) this.y -= GRID_SIZE;
-        }
-    }
+  function notice(text, color) {
+    noticeEl.textContent = text;
+    noticeEl.style.color = color || '#fff';
+  }
 
-    function updateHearts() {
-        const full = "❤️";
-        const empty = "🖤";
-        document.getElementById('p1-hearts').innerText = full.repeat(p1.lives) + empty.repeat(3 - p1.lives);
-        document.getElementById('p2-hearts').innerText = empty.repeat(3 - p2.lives) + full.repeat(p2.lives);
-    }
+  function mark(i) {
+    const b = bikes[i];
+    grid[b.y * COLS + b.x] = i + 1;
+    tctx.fillStyle = COLORS[i];
+    tctx.fillRect(b.x * CELL, b.y * CELL, CELL, CELL);
+  }
 
-    function initGame(cpuMode) {
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-        vsCPU = cpuMode;
-        canvasW = window.innerWidth;
-        canvasH = window.innerHeight;
-        canvas.width = canvasW;
-        canvas.height = canvasH;
+  function resetRound() {
+    grid.fill(0);
+    tctx.clearRect(0, 0, W, H);
+    fx = [];
+    const y = (ROWS / 2) | 0;
+    bikes[0].x = (COLS * 0.1) | 0; bikes[0].y = y; bikes[0].dir = 0; bikes[0].queue = [];
+    bikes[1].x = (COLS * 0.9) | 0; bikes[1].y = y; bikes[1].dir = 2; bikes[1].queue = [];
+    mark(0); mark(1);
+    hearts(0); hearts(1);
+    phase = 'countdown';
+    phaseT = 0; acc = 0;
+    dirty = true;
+  }
 
-        ui.style.display = 'none';
-        canvas.style.display = 'block';
-        topBar.style.display = 'flex';
-        borders.forEach(b => b.style.display = 'block');
-        
-        p1 = new Bike('#00ff41', 0, "GRACZ 1");
-        p2 = new Bike('#008cff', 2, vsCPU ? "KOMPUTER" : "GRACZ 2");
-        document.getElementById('p2-name').innerText = vsCPU ? "CPU" : "P2";
+  function start(cpu) {
+    vsCPU = cpu;
+    bikes = [
+      { name: 'Gracz 1', lives: START_LIVES },
+      { name: cpu ? 'Komputer' : 'Gracz 2', lives: START_LIVES },
+    ];
+    el('n1').textContent = bikes[0].name;
+    el('n2').textContent = bikes[1].name;
+    GameUI.hide();
+    resetRound();
+  }
 
-        resetBoard();
-        if (gameLoop) clearInterval(gameLoop);
-        gameLoop = setInterval(draw, FRAME_RATE);
-    }
-
-    function resetBoard() {
-        ctx.fillStyle = '#000';
-        ctx.fillRect(0, 0, canvasW, canvasH);
-        grid = new Uint8Array(canvasW * canvasH);
-        
-        const startX1 = Math.floor((canvasW * 0.08) / GRID_SIZE) * GRID_SIZE;
-        const startX2 = Math.floor((canvasW * 0.92) / GRID_SIZE) * GRID_SIZE;
-        const startY = Math.floor((canvasH / 2) / GRID_SIZE) * GRID_SIZE;
-
-        p1.reset(startX1, startY, 0);
-        p2.reset(startX2, startY, 2);
-        updateHearts();
-        isPaused = false;
-    }
-
-    function isSafe(nx, ny) {
-        if (nx < BORDER_GAP || nx >= canvasW - BORDER_GAP) return false;
-        if (ny < BAR_HEIGHT || ny >= canvasH - BORDER_GAP) return false;
-        return !grid[ny * canvasW + nx];
-    }
-
-    function handleAI() {
-        const getC = (dist) => {
-            if (p2.dir === 0) return {nx: p2.x + GRID_SIZE*dist, ny: p2.y};
-            if (p2.dir === 1) return {nx: p2.x, ny: p2.y + GRID_SIZE*dist};
-            if (p2.dir === 2) return {nx: p2.x - GRID_SIZE*dist, ny: p2.y};
-            return {nx: p2.x, ny: p2.y - GRID_SIZE*dist};
-        };
-
-        if (!isSafe(getC(1).nx, getC(1).ny) || !isSafe(getC(2).nx, getC(2).ny)) {
-            const alts = [0,1,2,3].filter(d => Math.abs(d - p2.dir) !== 2);
-            let best = p2.dir, maxS = -1;
-            alts.forEach(d => {
-                let s = 0;
-                for(let i=1; i<20; i++) {
-                    let nx = p2.x + (d===0?i:d===2?-i:0)*GRID_SIZE;
-                    let ny = p2.y + (d===1?i:d===3?-i:0)*GRID_SIZE;
-                    if(isSafe(nx, ny)) s++; else break;
-                }
-                if(s > maxS) { maxS = s; best = d; }
-            });
-            p2.nextDir = best;
-        }
-    }
-
-    function draw() {
-        if (isPaused) return;
-        if (vsCPU) handleAI();
-
-        p1.update(); p2.update();
-
-        const c1 = !isSafe(p1.x, p1.y);
-        const c2 = !isSafe(p2.x, p2.y);
-        const head = (Math.abs(p1.x-p2.x)<GRID_SIZE && Math.abs(p1.y-p2.y)<GRID_SIZE);
-
-        if (c1 || c2 || head) {
-            isPaused = true; playSfx('crash');
-            let txt = "";
-            if (c1 && c2 || head) { p1.lives--; p2.lives--; txt = "REMIS!"; }
-            else if (c1) { p1.lives--; txt = "P1 TRACI ŻYCIE"; }
-            else { p2.lives--; txt = `${p2.name} TRACI ŻYCIE`; }
-
-            notification.innerText = txt;
-            notification.style.color = c1 ? p1.color : p2.color;
-            notification.style.display = 'block';
-            updateHearts();
-
-            setTimeout(() => {
-                if (p1.lives <= 0 || p2.lives <= 0) {
-                    document.getElementById('msg').innerText = p1.lives <= 0 ? (p2.lives<=0?"REMIS":"P2 WYGRYWA") : "P1 WYGRYWA";
-                    ui.style.display = 'block'; canvas.style.display = 'none';
-                    topBar.style.display = 'none'; borders.forEach(b => b.style.display = 'none');
-                } else {
-                    notification.style.display = 'none'; resetBoard();
-                }
-            }, 1500);
-        } else {
-            grid[p1.y * canvasW + p1.x] = 1;
-            grid[p2.y * canvasW + p2.x] = 1;
-            ctx.fillStyle = p1.color; ctx.fillRect(p1.x, p1.y, GRID_SIZE, GRID_SIZE);
-            ctx.fillStyle = p2.color; ctx.fillRect(p2.x, p2.y, GRID_SIZE, GRID_SIZE);
-        }
-    }
-
-    window.addEventListener('keydown', e => {
-        const k = e.key.toLowerCase();
-        if (k === 'w' && p1.dir !== 1) p1.nextDir = 3;
-        if (k === 's' && p1.dir !== 3) p1.nextDir = 1;
-        if (k === 'a' && p1.dir !== 0) p1.nextDir = 2;
-        if (k === 'd' && p1.dir !== 2) p1.nextDir = 0;
-        if (!vsCPU) {
-            if (e.key === 'ArrowUp' && p2.dir !== 1) p2.nextDir = 3;
-            if (e.key === 'ArrowDown' && p2.dir !== 3) p2.nextDir = 1;
-            if (e.key === 'ArrowLeft' && p2.dir !== 0) p2.nextDir = 2;
-            if (e.key === 'ArrowRight' && p2.dir !== 2) p2.nextDir = 0;
-        }
+  function showMenu() {
+    phase = 'menu';
+    bikes = [];
+    notice('');
+    dirty = true;
+    GameUI.show({
+      title: 'Tron',
+      html: '<p>Zostawiasz za sobą świetlny ślad. Kto pierwszy uderzy w ścianę lub w ślad, traci życie. Każdy ma ich trzy.</p>' +
+            '<ul class="legend">' +
+            '<li><b>Gracz 1:</b> <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> (lub przesunięcie palcem)</li>' +
+            '<li><b>Gracz 2:</b> strzałki. W grze z komputerem strzałki też sterują Graczem 1.</li>' +
+            '</ul><p>Wybierz tryb gry:</p>',
+      buttons: [
+        { label: '1 gracz — gra z komputerem', action: () => start(true) },
+        { label: '2 graczy — na jednym ekranie', ghost: true, action: () => start(false) },
+      ],
     });
+  }
+
+  // ---- Komputer ----
+  // Liczy wolne pola dostępne z danego miejsca (przeszukiwanie wszerz), żeby nie wjechać w ślepy zaułek.
+  function space(sx, sy, limit) {
+    if (!free(sx, sy)) return 0;
+    stamp++;
+    const stack = [sy * COLS + sx];
+    seen[stack[0]] = stamp;
+    let n = 0;
+    while (stack.length && n < limit) {
+      const i = stack.pop();
+      n++;
+      const x = i % COLS, y = (i / COLS) | 0;
+      for (let d = 0; d < 4; d++) {
+        const nx = x + DX[d], ny = y + DY[d];
+        if (!free(nx, ny)) continue;
+        const k = ny * COLS + nx;
+        if (seen[k] !== stamp) { seen[k] = stamp; stack.push(k); }
+      }
+    }
+    return n;
+  }
+
+  function run(x, y, d, max) {
+    let n = 0;
+    while (n < max && free(x + DX[d] * (n + 1), y + DY[d] * (n + 1))) n++;
+    return n;
+  }
+
+  function think(b) {
+    const d = b.dir;
+    const ahead = run(b.x, b.y, d, 5);
+    if (ahead >= 5 && Math.random() > 0.02) return;      // jedzie prosto, chyba że zrobi czasem losowy skręt
+    let best = d, bestScore = -1;
+    for (const o of [d, (d + 3) % 4, (d + 1) % 4]) {
+      const nx = b.x + DX[o], ny = b.y + DY[o];
+      const s = free(nx, ny)
+        ? space(nx, ny, 350) + run(b.x, b.y, o, 30) + (o === d ? 20 : 0) + Math.random()
+        : -1;
+      if (s > bestScore) { bestScore = s; best = o; }
+    }
+    b.queue.length = 0;
+    if (best !== d) b.queue.push(best);
+  }
+
+  // ---- Przebieg gry ----
+  function step() {
+    if (vsCPU) think(bikes[1]);
+    for (const b of bikes) {
+      if (b.queue.length) b.dir = b.queue.shift();
+      b.nx = b.x + DX[b.dir];
+      b.ny = b.y + DY[b.dir];
+    }
+    const [a, c] = bikes;
+    const crash = [!free(a.nx, a.ny), !free(c.nx, c.ny)];
+    if (a.nx === c.nx && a.ny === c.ny) crash[0] = crash[1] = true;   // czołowe zderzenie
+
+    if (crash[0] || crash[1]) return roundOver(crash);
+
+    bikes.forEach((b, i) => { b.x = b.nx; b.y = b.ny; mark(i); });
+    dirty = true;
+  }
+
+  function roundOver(crash) {
+    phase = 'crashed';
+    phaseT = 0;
+    GameAudio.tone(100, 'square', 0.25, 0.1, 30);
+    crash.forEach((hit, i) => {
+      if (!hit) return;
+      bikes[i].lives--;
+      fx.push({ x: bikes[i].x * CELL + CELL / 2, y: bikes[i].y * CELL + CELL / 2, color: COLORS[i], t: 0 });
+    });
+    hearts(0); hearts(1);
+    if (crash[0] && crash[1]) notice('Remis!\nOba motory tracą życie');
+    else if (crash[0]) notice(`${bikes[0].name} traci życie`, COLORS[0]);
+    else notice(`${bikes[1].name} traci życie`, COLORS[1]);
+    dirty = true;
+  }
+
+  function afterCrash() {
+    const dead = bikes.map((b) => b.lives <= 0);
+    if (!dead[0] && !dead[1]) { notice(''); return resetRound(); }
+    phase = 'over';
+    notice('');
+    const title = dead[0] && dead[1] ? 'Remis!' : `${dead[0] ? bikes[1].name : bikes[0].name} wygrywa!`;
+    GameUI.show({
+      title,
+      html: `<p>Wynik rozgrywki: ${bikes[0].name} ${bikes[0].lives} : ${bikes[1].lives} ${bikes[1].name} (pozostałe życia)</p>`,
+      buttons: [
+        { label: 'Zagraj ponownie', action: () => start(vsCPU) },
+        { label: 'Zmień tryb', ghost: true, action: showMenu },
+      ],
+    });
+  }
+
+  function pause() {
+    if (phase !== 'running' && phase !== 'countdown') return;
+    pausedFrom = phase;
+    phase = 'paused';
+    GameUI.show({ title: 'Pauza', html: '<p>Gra jest wstrzymana.</p>', buttons: [{ label: 'Wznów', action: resume }] });
+  }
+
+  function resume() {
+    if (phase !== 'paused') return;
+    GameUI.hide();
+    phase = pausedFrom;
+  }
+
+  // ---- Rysowanie ----
+  function render() {
+    ctx.drawImage(bg, 0, 0);
+    ctx.drawImage(trail, 0, 0);
+
+    if (bikes.length && phase !== 'menu') {
+      ctx.shadowBlur = 14;
+      bikes.forEach((b, i) => {
+        ctx.shadowColor = COLORS[i];
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(b.x * CELL - 1, b.y * CELL - 1, CELL + 2, CELL + 2);
+      });
+      ctx.shadowBlur = 0;
+    }
+
+    for (const f of fx) {
+      ctx.globalAlpha = Math.max(0, 1 - f.t / 700);
+      ctx.strokeStyle = f.color;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, 6 + f.t * 0.06, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function frame(t) {
+    requestAnimationFrame(frame);
+    const dt = Math.min(100, t - last);
+    last = t;
+
+    if (phase === 'countdown') {
+      phaseT += dt;
+      const n = 3 - Math.floor(phaseT / 600);
+      notice(n > 0 ? String(n) : 'Start!');
+      if (phaseT >= 1800) { phase = 'running'; acc = 0; notice(''); }
+    } else if (phase === 'running') {
+      acc += dt;
+      while (acc >= STEP_MS && phase === 'running') { acc -= STEP_MS; step(); }
+    } else if (phase === 'crashed') {
+      phaseT += dt;
+      fx.forEach((f) => { f.t += dt; });
+      if (phaseT >= 1600) afterCrash();
+    }
+
+    if (dirty || phase === 'countdown' || phase === 'running' || phase === 'crashed') { render(); dirty = false; }
+  }
+
+  // ---- Sterowanie ----
+  function turn(b, d) {
+    const ref = b.queue.length ? b.queue[b.queue.length - 1] : b.dir;
+    if (d === ref || d === (ref + 2) % 4) return;       // bez zawracania o 180°
+    if (b.queue.length < 2) b.queue.push(d);
+  }
+
+  const P1 = { KeyW: 3, KeyD: 0, KeyS: 1, KeyA: 2 };
+  const P2 = { ArrowUp: 3, ArrowRight: 0, ArrowDown: 1, ArrowLeft: 2 };
+
+  window.addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.code === 'KeyP' || e.code === 'Escape') {
+      if (e.repeat) return;
+      if (phase === 'paused') resume(); else pause();
+      return;
+    }
+    const inP1 = e.code in P1, inP2 = e.code in P2;
+    if (!inP1 && !inP2) return;
+    e.preventDefault();
+    if (!bikes.length || GameUI.isOpen()) return;       // w menu nie ma jeszcze graczy
+    if (phase !== 'running' && phase !== 'countdown') return;
+    if (inP1) turn(bikes[0], P1[e.code]);
+    else turn(vsCPU ? bikes[0] : bikes[1], P2[e.code]);
+  });
+
+  const SWIPE = { right: 0, down: 1, left: 2, up: 3 };
+  GameInput.onSwipe((d) => {
+    if (bikes.length && vsCPU && !GameUI.isOpen() && (phase === 'running' || phase === 'countdown')) turn(bikes[0], SWIPE[d]);
+  });
+
+  document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+  window.addEventListener('blur', pause);
+
+  showMenu();
+  requestAnimationFrame(frame);
+})();
 </script>
 </body>
 </html>

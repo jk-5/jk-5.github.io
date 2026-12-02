@@ -1,0 +1,200 @@
+/* ==========================================================================
+   J.K Serwis PC — wspólny styl gier (Snake, Tetris, Arkanoid, Tron)
+   ========================================================================== */
+
+:root {
+  --bg: #050510;
+  --panel: rgba(26, 26, 46, .86);
+  --accent: #00f2ff;
+  --pink: #ff006e;
+  --text: #eef0f7;
+  --muted: #8d93a8;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: var(--text);
+  background: radial-gradient(circle at center, #1a1a2e 0%, #050510 100%);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- przyciski w rogach ---------- */
+
+.back, .mute {
+  position: fixed;
+  top: 12px;
+  z-index: 50;
+  padding: 6px 12px;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: .82rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: none;
+  background: rgba(0, 0, 0, .4);
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 9px;
+  cursor: pointer;
+  transition: color .2s, border-color .2s;
+}
+
+.back { left: 14px; }
+.mute { right: 14px; }
+.back:hover, .mute:hover { color: var(--accent); border-color: rgba(0, 242, 255, .45); }
+
+/* ---------- panel i statystyki ---------- */
+
+.panel {
+  padding: 22px;
+  background: var(--panel);
+  border: 1px solid rgba(0, 242, 255, .3);
+  border-radius: 20px;
+  box-shadow: 0 0 50px rgba(0, 0, 0, .8), 0 0 15px rgba(0, 242, 255, .3);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.stat-label {
+  font-size: .7rem;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: .18em;
+}
+
+.stat-value {
+  font-size: 1.6rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 10px var(--accent);
+}
+
+.hint { margin: 0; color: var(--muted); font-size: .78rem; line-height: 1.6; text-align: center; }
+
+kbd {
+  display: inline-block;
+  padding: 0 .4rem;
+  border: 1px solid rgba(255, 255, 255, .25);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  font: 600 .75rem/1.5 ui-monospace, Consolas, monospace;
+  color: #dfe3f2;
+}
+
+/* ---------- okna dialogowe ---------- */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(3, 3, 12, .74);
+}
+
+.overlay.is-open { display: flex; }
+
+.dialog {
+  width: 100%;
+  max-width: 460px;
+  padding: 30px 28px;
+  text-align: center;
+  background: rgba(5, 5, 16, .97);
+  border: 2px solid var(--accent);
+  border-radius: 20px;
+  box-shadow: 0 0 60px rgba(0, 242, 255, .3);
+  outline: none;
+}
+
+.dialog h1 {
+  margin: 0 0 .5rem;
+  color: var(--accent);
+  font-size: 2rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.dialog p { margin: .45rem 0; color: #c9cde0; line-height: 1.55; }
+.dialog .big { margin: 1rem 0; color: #fff; font-size: 1.35rem; font-weight: 700; }
+.dialog .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 1.3rem; }
+
+.btn {
+  padding: 12px 26px;
+  color: #031018;
+  font: 700 1rem system-ui, "Segoe UI", sans-serif;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform .15s, box-shadow .15s;
+}
+
+.btn:hover { transform: scale(1.05); box-shadow: 0 0 20px var(--accent); }
+.btn--ghost { color: #fff; background: transparent; border-color: rgba(255, 255, 255, .5); }
+.btn--ghost:hover { box-shadow: 0 0 16px rgba(255, 255, 255, .5); }
+
+.legend {
+  display: grid;
+  gap: .5rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+  color: #c9cde0;
+  font-size: .9rem;
+}
+
+.cap {
+  display: inline-block;
+  min-width: 76px;
+  margin-right: 8px;
+  padding: 2px 8px;
+  color: #04121a;
+  font-size: .72rem;
+  font-weight: 800;
+  text-align: center;
+  border-radius: 999px;
+}
+
+.cap--multi { background: #00f2ff; }
+.cap--wide { background: #3ddc84; }
+.cap--power { background: #ff2d95; }
+.cap--shrink { background: #ff4d4d; }
+
+/* ---------- pasek stanu (Arkanoid, Tron) ---------- */
+
+.hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 8px 16px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  background: rgba(10, 10, 20, .88);
+  border: 1px solid rgba(0, 242, 255, .35);
+  border-radius: 12px;
+}
+
+.hud b { color: var(--accent); font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
